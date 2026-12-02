@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blackbox-dash.vercel.app/sitemap.xml

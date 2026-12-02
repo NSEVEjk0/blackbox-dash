@@ -1,0 +1,16 @@
+{
+  "name": "blackbox-dash",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Tamper-evident crash and traffic-stop evidence recorder for QNX 8.0, with a browser digital twin and independent verifier.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "make check",
+    "test:browser": "node tests/browser_test.mjs",
+    "samples": "node tools/make-sample-bundles.mjs",
+    "serve": "python3 -m http.server 8080 --directory web"
+  }
+}

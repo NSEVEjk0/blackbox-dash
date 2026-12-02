@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06090d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Offline verifier for BlackBox Dash evidence bundles. Recompute every frame digest, bound trigger image, HMAC chain link, event root, and signed manifest in your browser.">
+  <link rel="canonical" href="https://blackbox-dash.vercel.app/verifier.html">
+  <meta property="og:title" content="BlackBox Verifier — Trust the bundle, not the screen">
+  <meta property="og:description" content="Recompute every payload digest, bound trigger image, frame MAC, chain root, and event manifest locally with Web Crypto.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blackbox-dash.vercel.app/verifier.html">
+  <meta property="og:site_name" content="BlackBox Dash">
+  <meta property="og:image" content="https://blackbox-dash.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BlackBox Verifier — Trust the bundle, not the screen">
+  <meta name="twitter:description" content="A local-only Web Crypto verifier for BlackBox Dash evidence bundles.">
+  <meta name="twitter:image" content="https://blackbox-dash.vercel.app/og-image.png">
+  <title>BlackBox Verifier — Check the evidence, not the UI</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="verifier-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BlackBox Dash home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 2.8 27.4 9v14L16 29.2 4.6 23V9L16 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.3v11.4h5.1c2.8 0 4.4-1.2 4.4-3.3 0-1.5-.9-2.5-2.3-2.9 1.1-.5 1.8-1.4 1.8-2.7 0-1.8-1.4-2.5-3.8-2.5h-5.2Zm2.9 2.2h1.7c.9 0 1.4.3 1.4 1.1s-.5 1.1-1.4 1.1h-1.7v-2.2Zm0 4.2h1.8c.9 0 1.5.4 1.5 1.2s-.5 1.2-1.5 1.2h-1.8v-2.4Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-copy"><strong>BLACKBOX <i>DASH</i></strong><small>OFFLINE VERIFIER</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Verifier navigation">
+      <a href="index.html#demo">Chaos lab</a>
+      <a href="index.html#truth">Proof statement</a>
+      <a href="index.html#codelab">Codelab</a>
+      <a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">Source ↗</a>
+    </nav>
+    <span class="badge badge-live"><i></i> Local-only check</span>
+  </header>
+
+  <main class="verifier-main">
+    <section class="verifier-hero">
+      <p class="eyebrow"><span>ZERO-TRUST TOOL</span> / INDEPENDENT OF THE RECORDER UI</p>
+      <h1>Trust the bundle.<br><em>Not the screen.</em></h1>
+      <p class="verifier-lede">A sealed export is only useful if someone else can challenge it. Drop a BlackBox bundle below and this page will recompute the captured payload and trigger-image hashes, every frame MAC, the rolling chain root, and the authenticated event manifest with Web Crypto.</p>
+      <div class="verifier-facts">
+        <span><b>No upload</b> files stay in this tab</span>
+        <span><b>No backend</b> static HTML + Web Crypto</span>
+        <span><b>No trust</b> a changed byte must fail</span>
+      </div>
+    </section>
+
+    <section class="verifier-workbench" aria-label="Bundle verification workbench">
+      <div class="panel verifier-input-panel">
+        <div class="panel-heading compact">
+          <div><span class="panel-kicker">01 / OPEN</span><h2>Challenge a bundle.</h2></div>
+          <span class="vault-count" id="fileState">No file</span>
+        </div>
+
+        <label class="verifier-drop" id="dropZone" for="fileInput">
+          <input id="fileInput" type="file" accept="application/json,.json" hidden>
+          <span class="verifier-drop-icon" aria-hidden="true">⌁</span>
+          <strong>Drop the exported JSON here</strong>
+          <small>or click to choose <code>blackbox-evidence-*.json</code></small>
+        </label>
+
+        <div class="sample-row" aria-label="Demo bundles">
+          <button class="text-button" id="loadCleanSample" type="button">Load valid sample</button>
+          <button class="text-button danger-text" id="loadTamperSample" type="button">Load tampered sample</button>
+        </div>
+
+        <label class="verifier-key-field" for="keyInput">
+          <span>Verification key</span>
+          <input id="keyInput" type="text" spellcheck="false" autocomplete="off" value="BBD1/QNX/EVIDENCE/2026-12-02/DEM">
+          <small>The browser twin ships a public demo key. For a native device bundle, enter the 64-character device-key hex locally; it never leaves this page.</small>
+        </label>
+
+        <button class="button button-primary verifier-run" id="verifyButton" type="button" disabled>
+          Run independent verification <span aria-hidden="true">↗</span>
+        </button>
+        <p class="verifier-error" id="verifierError" role="alert" hidden></p>
+      </div>
+
+      <div class="panel verifier-output-panel" aria-live="polite">
+        <div class="panel-heading compact">
+          <div><span class="panel-kicker">02 / RESULT</span><h2 id="resultTitle">Waiting for evidence.</h2></div>
+          <span class="verifier-verdict" id="verdict">UNVERIFIED</span>
+        </div>
+        <div class="verifier-summary" id="resultSummary">
+          <span class="empty-glyph" aria-hidden="true">◇</span>
+          <p>Load a bundle to see six independent checks, including any bound trigger-frame JPEG. The verifier does not reuse the recorder's JavaScript state or its verification call.</p>
+        </div>
+        <div class="verifier-checks" id="checkList"></div>
+        <details class="verifier-details" id="resultDetails" hidden>
+          <summary>Bundle metadata</summary>
+          <pre id="resultMeta"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="verifier-notes">
+      <article class="verifier-note">
+        <span class="panel-kicker">WHAT PASSES MEANS</span>
+        <h2>The bytes and the claim agree.</h2>
+        <p>Each frame payload is hashed, then bound to its sequence number, timestamp, size, latency, and the previous chain value. A bound trigger image is re-hashed and matched to its signed anchor payload. The manifest MAC binds the event label, type, window, counts, root, and initial chain. A valid result means the bundle is internally consistent under the supplied key.</p>
+      </article>
+      <article class="verifier-note">
+        <span class="panel-kicker">WHAT IT DOES NOT MEAN</span>
+        <h2>No police report by itself.</h2>
+        <p>The browser twin uses a public demo key and synthetic sensor ticks. It is not certified legal evidence. Production assurance additionally requires a protected native device key, a real capture source, secure time, and the native QNX serial log documented in <code>docs/PROOF.md</code>.</p>
+      </article>
+      <article class="verifier-note">
+        <span class="panel-kicker">HEADLESS CHECK</span>
+        <h2>Same test, no browser.</h2>
+        <p>The repository also ships a Node implementation that cross-checks the browser verifier in CI.</p>
+        <code class="inline-command">node tools/verify-bundle.mjs evidence.json</code>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">◇</span><div><strong>BLACKBOX DASH</strong><span>Evidence infrastructure for the moments that matter.</span></div></div>
+    <div class="footer-meta"><span>QNX 8.0 target · browser digital twin</span><a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">GitHub</a><a href="index.html#truth">Verification statement</a></div>
+  </footer>
+
+  <script type="module" src="verifier-app.js"></script>
+</body>
+</html>

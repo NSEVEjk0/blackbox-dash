@@ -1,0 +1,9 @@
+build/
+dist/
+node_modules/
+.vercel/
+*.key
+*.log
+*.tmp
+.DS_Store
+qnx-image/

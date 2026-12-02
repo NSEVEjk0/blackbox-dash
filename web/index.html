@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06090d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="BlackBox Dash is a QNX 8.0 crash and traffic-stop evidence recorder. Run the live browser digital twin, kill the UI, flood the CPU, and inspect the cryptographic evidence chain.">
+  <link rel="canonical" href="https://blackbox-dash.vercel.app/">
+  <meta property="og:title" content="BlackBox Dash — Evidence Never Blinks">
+  <meta property="og:description" content="A tamper-evident dashcam recorder built around QNX process isolation, HAM recovery, and a C hash-chain engine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blackbox-dash.vercel.app/">
+  <meta property="og:site_name" content="BlackBox Dash">
+  <meta property="og:image" content="https://blackbox-dash.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BlackBox Dash — Evidence never blinks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BlackBox Dash — Evidence Never Blinks">
+  <meta name="twitter:description" content="A QNX 8.0 evidence recorder with retroactive pre-roll, a bound trigger frame, HAM isolation, and independent verification.">
+  <meta name="twitter:image" content="https://blackbox-dash.vercel.app/og-image.png">
+  <title>BlackBox Dash — Evidence Never Blinks</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to live demo</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="BlackBox Dash home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <path d="M16 2.8 27.4 9v14L16 29.2 4.6 23V9L16 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.5 10.3v11.4h5.1c2.8 0 4.4-1.2 4.4-3.3 0-1.5-.9-2.5-2.3-2.9 1.1-.5 1.8-1.4 1.8-2.7 0-1.8-1.4-2.5-3.8-2.5h-5.2Zm2.9 2.2h1.7c.9 0 1.4.3 1.4 1.1s-.5 1.1-1.4 1.1h-1.7v-2.2Zm0 4.2h1.8c.9 0 1.5.4 1.5 1.2s-.5 1.2-1.5 1.2h-1.8v-2.4Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>BLACKBOX <i>DASH</i></strong>
+        <small>QNX EVIDENCE RECORDER</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#demo">Chaos lab</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#codelab">Codelab</a>
+      <a href="verifier.html">Verifier ↗</a>
+      <a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">Source ↗</a>
+    </nav>
+
+    <div class="header-badges">
+      <span class="badge badge-live"><i></i> WASM digital twin</span>
+      <a class="header-link" href="https://github.com/NSEVEjk0/blackbox-dash/releases/latest" target="_blank" rel="noopener">Download</a>
+      <a class="header-link" href="#truth">What is real?</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span>QNX GLOBAL HACKATHON</span> / AUTOMOTIVE &amp; MOBILITY</p>
+        <h1 id="hero-title">Evidence<br><em>never blinks.</em></h1>
+        <p class="hero-lede">Most dashcams start at impact. BlackBox Dash already owns the sixty seconds before. It keeps writing when the dashboard dies, the CPU is saturated, and a normal dashcam would lose the file—with a cryptographic chain over every frame and the trigger-frame image.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#demo">
+            Run the sabotage test
+            <span aria-hidden="true">↘</span>
+          </a>
+          <a class="button button-quiet" href="#architecture">Inspect the QNX design</a>
+        </div>
+        <div class="hero-footnote">
+          <span class="shield-glyph" aria-hidden="true">◇</span>
+          <span>Browser twin for judges · bound trigger frame + incident timeline · native QNX 8.0 target source included</span>
+        </div>
+        <div class="hero-links" aria-label="Source and downloads">
+          <a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">GitHub source ↗</a>
+          <a href="https://github.com/NSEVEjk0/blackbox-dash/releases/latest" target="_blank" rel="noopener">Download release ↓</a>
+          <a href="https://github.com/NSEVEjk0/blackbox-dash/blob/main/docs/CODELAB.md" target="_blank" rel="noopener">Read the codelab ↗</a>
+        </div>
+      </div>
+
+      <aside class="hero-instrument" aria-label="Architecture summary">
+        <div class="instrument-topline">
+          <span>RECORDER TOPOLOGY</span>
+          <span class="mono">QNX 8.0 / x86_64</span>
+        </div>
+        <div class="instrument-orbit" aria-hidden="true">
+          <span class="orbit-ring orbit-ring-a"></span>
+          <span class="orbit-ring orbit-ring-b"></span>
+          <span class="orbit-core">CORE</span>
+          <span class="orbit-node orbit-node-a">CAPTURE<small>PRI 30</small></span>
+          <span class="orbit-node orbit-node-b">RECORDER<small>PRI 45</small></span>
+          <span class="orbit-node orbit-node-c">SEALER<small>HMAC</small></span>
+          <span class="orbit-node orbit-node-d">HAM<small>RESTART</small></span>
+        </div>
+        <div class="instrument-list">
+          <div><span>Frame path</span><strong>isolated process</strong></div>
+          <div><span>Evidence</span><strong>SHA-256 chain + HMAC</strong></div>
+          <div><span>UI failure</span><strong>non-fatal by design</strong></div>
+          <div><span>Pre-roll</span><strong>30–60 seconds in RAM</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span>01</span> LIVE CHAOS LAB</p>
+          <h2 id="demo-title">Try to kill it.</h2>
+        </div>
+        <div class="section-heading-side">
+          <p class="section-intro">Every trigger below drives the compiled C evidence engine in your browser. Run the guided proof for the full failure story, or drive each fault yourself. Controls are scenario injections; the QNX target uses the native APIs in the architecture section.</p>
+          <button class="tour-launch" id="tourButton" type="button" aria-controls="tourPanel">
+            <span class="tour-launch-icon" aria-hidden="true">▶</span>
+            <span class="tour-launch-copy"><strong>Run the 30-second proof</strong><small>Traffic stop → UI kill → CPU flood → tamper test</small></span>
+            <span class="tour-launch-meta">GUIDED</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-ribbon" aria-label="Live recorder statistics">
+        <div class="status-cell status-primary">
+          <span class="status-label">Capture state</span>
+          <strong id="metricState"><i class="record-dot"></i><span id="metricStateText">Recording</span></strong>
+        </div>
+        <div class="status-cell">
+          <span class="status-label">Frames written</span>
+          <strong id="metricFrames">0</strong>
+        </div>
+        <div class="status-cell status-zero">
+          <span class="status-label">Frames dropped</span>
+          <strong id="metricDrops">0</strong>
+        </div>
+        <div class="status-cell">
+          <span class="status-label">RAM ring</span>
+          <strong id="metricRing">0.0s <small>/ 100s</small></strong>
+        </div>
+        <div class="status-cell">
+          <span class="status-label">Worst capture latency</span>
+          <strong id="metricLatency">0.00ms <small>emulated</small></strong>
+        </div>
+        <div class="status-cell">
+          <span class="status-label">Sealed events</span>
+          <strong id="metricSealed">0 <small>/ 4 slots</small></strong>
+        </div>
+      </div>
+
+      <div class="tour-panel" id="tourPanel" hidden aria-live="polite" aria-labelledby="tourTitle">
+        <div class="tour-head">
+          <span class="tour-kicker"><i></i> GUIDED PROOF <b id="tourCount">0 / 7</b></span>
+          <span class="tour-progress" aria-hidden="true"><i id="tourProgress"></i></span>
+          <button class="tour-stop" id="tourStopButton" type="button">Stop</button>
+        </div>
+        <div class="tour-body">
+          <span class="tour-step" id="tourStep">00</span>
+          <div class="tour-copy">
+            <strong id="tourTitle">One run, five failure modes.</strong>
+            <p id="tourText">The guide will lock a traffic-stop witness, kill the dashboard during post-roll, flood the scheduler scenario, seal the bundle, and try to alter a frame.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-layout">
+        <div class="feed-column">
+          <article class="camera-card" id="cameraCard">
+            <div class="camera-stage" id="cameraStage">
+              <canvas id="dashcam" aria-label="Simulated forward-facing dashcam with live telemetry overlays"></canvas>
+              <div class="feed-scanlines" aria-hidden="true"></div>
+              <div class="feed-vignette" aria-hidden="true"></div>
+              <div class="boot-overlay" id="bootOverlay">
+                <span class="boot-orbit" aria-hidden="true"><i></i></span>
+                <strong>INITIALIZING EVIDENCE CORE</strong>
+                <small>Compiling a 60-second pre-roll from the C engine…</small>
+                <div class="boot-bar"><i></i></div>
+              </div>
+
+              <div class="feed-topline">
+                <div class="record-chip" id="recordChip"><i></i><span>REC</span><b id="recordClock">00:01:00.0</b></div>
+                <div class="feed-format mono">CAM 01 · 1080P · 30 FPS</div>
+              </div>
+
+              <div class="feed-sidecode">
+                <span>SEQ <b id="feedSeq">000000</b></span>
+                <span>UTC <b id="feedUtc">--:--:--</b></span>
+                <span>GPS <b>37.7749N / 122.4194W</b></span>
+              </div>
+
+              <div class="scene-tag" id="sceneTag" hidden>
+                <span id="sceneTagLabel">IMPACT</span>
+                <strong id="sceneTagValue">4.5 G</strong>
+                <small id="sceneTagNote">PRE-ROLL SECURED</small>
+              </div>
+
+              <div class="ui-dead-overlay" id="uiDeadOverlay" aria-live="assertive">
+                <span class="dead-kicker">DASHBOARD PROCESS TERMINATED</span>
+                <strong>UI DOWN</strong>
+                <p>Recorder heartbeat continues on the isolated capture path.</p>
+                <div class="dead-progress"><i></i></div>
+                <small id="hamRestartText">HAM conddeath rule fired · restarting</small>
+              </div>
+
+              <div class="impact-flash" id="impactFlash" aria-hidden="true"></div>
+
+              <div class="feed-bottomline">
+                <div class="feed-speed"><b id="feedSpeed">62</b><span>KM/H</span></div>
+                <div class="feed-readout"><span>G-FORCE</span><strong id="feedG">0.02 g</strong></div>
+                <div class="feed-readout"><span>HEADING</span><strong id="feedHeading">NE 047°</strong></div>
+                <div class="feed-readout"><span>CAPTURE LATENCY</span><strong id="feedLatency">0.72 ms</strong></div>
+              </div>
+            </div>
+
+            <div class="feed-footer">
+              <div class="feed-health">
+                <span class="health-packet" aria-hidden="true"></span>
+                <div><strong>CAPTURE LOOP HEALTHY</strong><small>Deterministic frame source · SCHED_FIFO priority 30</small></div>
+              </div>
+              <div class="feed-actions">
+                <button class="mini-button panic-button" id="panicButton" type="button">
+                  <span class="mini-led"></span> Panic / witness key
+                </button>
+                <button class="icon-button" id="aboutButton" type="button" aria-label="About the browser simulation" title="About this simulation">?</button>
+              </div>
+            </div>
+          </article>
+
+          <section class="ring-card" aria-labelledby="ring-title">
+            <div class="ring-head">
+              <div>
+                <span class="panel-kicker">RAM EVIDENCE RING</span>
+                <h3 id="ring-title">The last <span id="ringSeconds">60</span> seconds stay warm.</h3>
+              </div>
+              <div class="ring-count"><strong id="ringFrames">1,800</strong><span>frames resident</span></div>
+            </div>
+            <div class="ring-track" id="ringTrack" aria-hidden="true"></div>
+            <div class="ring-legend">
+              <span><i class="legend-frame"></i> committed frame</span>
+              <span><i class="legend-evidence"></i> incident marker</span>
+              <span><i class="legend-free"></i> unused capacity</span>
+              <span class="ring-note">100s / 3,000-frame circular buffer</span>
+            </div>
+            <div class="chain-strip">
+              <span>ROLLING CHAIN HEAD</span>
+              <code id="chainHead">0000000000000000000000000000000000000000000000000000000000000000</code>
+              <span class="verified-chip">HMAC / SHA-256</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="control-column">
+          <section class="panel sabotage-panel" aria-labelledby="sabotage-title">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">02 / FAULT INJECTOR</span>
+                <h2 id="sabotage-title">Sabotage panel</h2>
+              </div>
+              <span class="armed-badge"><i></i> ARMED</span>
+            </div>
+            <p class="panel-lede">Break the UI, not the evidence. These controls inject the exact failure modes judges expect a normal dashcam to lose.</p>
+
+            <div class="sabotage-list">
+              <button class="sabotage-button danger" data-action="kill-ui" type="button">
+                <span class="sabotage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </span>
+                <span class="sabotage-copy"><strong>Kill UI process</strong><small>Simulated SIGKILL · HAM recovery replay</small></span>
+                <span class="sabotage-state">RUN</span>
+              </button>
+
+              <button class="sabotage-button warn" data-action="cpu-flood" type="button">
+                <span class="sabotage-icon bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="sabotage-copy"><strong>Flood CPU 100%</strong><small>Six-second emulated saturation</small></span>
+                <span class="sabotage-state">RUN</span>
+              </button>
+
+              <button class="sabotage-button impact" data-action="impact" type="button">
+                <span class="sabotage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 6l-3.8 5.1L22 14l-6.4.7.8 6.3-4-5.1L7 21l.9-6.3L2 13l6.2-1.9L5 5l6.2 3.4L12 2Z"/></svg>
+                </span>
+                <span class="sabotage-copy"><strong>Trigger 4.5G impact</strong><small>Seals 30s before + 3s after</small></span>
+                <span class="sabotage-state">RUN</span>
+              </button>
+
+              <button class="sabotage-button stop" data-action="traffic-stop" type="button">
+                <span class="sabotage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.6c0 4.8-3.2 8.5-8 9.9-4.8-1.4-8-5.1-8-9.9V6l8-3.2Z"/><path d="M8.5 12.1 11 14.6l4.8-5"/></svg>
+                </span>
+                <span class="sabotage-copy"><strong>Traffic-stop witness</strong><small>Seals 60s before + 5s after</small></span>
+                <span class="sabotage-state">RUN</span>
+              </button>
+
+              <button class="sabotage-button corrupt" data-action="corrupt" type="button">
+                <span class="sabotage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m8 9 8 6M16 9l-8 6"/></svg>
+                </span>
+                <span class="sabotage-copy"><strong>Attempt evidence edit</strong><small>Swap one frame digest · expect rejection</small></span>
+                <span class="sabotage-state">RUN</span>
+              </button>
+            </div>
+
+            <div class="sabotage-status" id="sabotageStatus" aria-live="polite">
+              <span class="status-orb"></span>
+              <span>All systems nominal. Evidence path is recording.</span>
+            </div>
+          </section>
+
+          <section class="panel process-panel" aria-labelledby="process-title">
+            <div class="panel-heading compact">
+              <div>
+                <span class="panel-kicker">MICROKERNEL TOPOLOGY</span>
+                <h2 id="process-title">Nothing shares an address space.</h2>
+              </div>
+              <span class="mono panel-pid" id="dashboardPid">pid 4312</span>
+            </div>
+
+            <div class="process-flow">
+              <div class="flow-row">
+                <div class="process-node" id="procCapture">
+                  <span class="process-led"></span>
+                  <strong>CAPTURE</strong>
+                  <small>PRI 30</small>
+                  <em>30 fps</em>
+                </div>
+                <span class="flow-link"><i></i><b>MsgSend</b></span>
+                <div class="process-node core-node" id="procRecorder">
+                  <span class="process-led"></span>
+                  <strong>RECORDER</strong>
+                  <small>PRI 45</small>
+                  <em>ring + chain</em>
+                </div>
+                <span class="flow-link"><i></i><b>seal</b></span>
+                <div class="process-node" id="procSealer">
+                  <span class="process-led"></span>
+                  <strong>SEALER</strong>
+                  <small>HMAC</small>
+                  <em>no network</em>
+                </div>
+              </div>
+
+              <div class="flow-divider"><span>QNX MICROKERNEL · MESSAGE PASSING</span></div>
+
+              <div class="flow-row ui-row">
+                <div class="process-node ham-node" id="procHam">
+                  <span class="process-led"></span>
+                  <strong>HAM</strong>
+                  <small>CONDDEATH</small>
+                  <em id="hamRestartCount">0 restarts</em>
+                </div>
+                <span class="flow-link ham-link"><i></i><b>respawn</b></span>
+                <div class="process-node ui-node" id="procDashboard">
+                  <span class="process-led"></span>
+                  <strong>DASHBOARD</strong>
+                  <small>UI / PID <span id="uiPidShort">4312</span></small>
+                  <em id="uiNodeState">alive</em>
+                </div>
+                <div class="process-note">Isolated from recording.<br>Can die without touching frames.</div>
+              </div>
+            </div>
+
+            <div class="scheduler-meter">
+              <div class="scheduler-copy">
+              <span>EMULATED SCHEDULER LOAD</span>
+                <strong id="schedulerLoad">08%</strong>
+              </div>
+              <div class="load-bars" id="loadBars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="scheduler-note" id="schedulerNote">UI load cannot preempt the recorder</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel evidence-panel" id="evidence" aria-labelledby="vault-title">
+          <div class="panel-heading compact">
+            <div>
+              <span class="panel-kicker">EVIDENCE VAULT</span>
+              <h2 id="vault-title">Sealed, chained, inspectable.</h2>
+            </div>
+            <span class="vault-count" id="vaultCount">0 events</span>
+          </div>
+          <div class="evidence-list" id="eventList">
+            <div class="evidence-empty" id="evidenceEmpty">
+              <span class="empty-glyph" aria-hidden="true">⌁</span>
+              <div><strong>No incident sealed yet.</strong><p>Trigger an impact or traffic stop. The event keeps its pre-roll, trigger-frame image, telemetry timeline, and chain root here.</p></div>
+            </div>
+          </div>
+          <a class="evidence-verifier-link" href="verifier.html">
+            <span>Independent verifier</span>
+            <small>Inspect an exported bundle in a separate Web Crypto process ↗</small>
+          </a>
+        </section>
+
+        <section class="panel console-panel" aria-labelledby="console-title">
+          <div class="panel-heading compact">
+            <div>
+              <span class="panel-kicker">LIVE SYSTEM LOG</span>
+              <h2 id="console-title">What just happened.</h2>
+            </div>
+            <span class="console-state"><i></i> STREAMING</span>
+          </div>
+          <div class="console-output" id="eventLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="console-foot">
+            <span>Browser twin · engine telemetry</span>
+            <button class="text-button" id="resetButton" type="button">Reset simulation ↺</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span>03</span> QNX-SPECIFIC DESIGN</p>
+          <h2 id="architecture-title">Failure is an event.<br>Not the end of the recording.</h2>
+        </div>
+        <p class="section-intro">The QNX target is split across native processes. The camera source can be replaced, the dashboard can be killed, and the sealer has one narrowly typed job. The recorder stays alive because no UI failure shares its fate.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-highlight">
+          <span class="feature-number">01</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8h14v16H5zM19 13l8-4v14l-8-4"/></svg></div>
+          <h3>Native message passing</h3>
+          <p>The capture process writes frames into a named QNX channel with <code>MsgSend</code>. The recorder owns the ring and receives with <code>MsgReceive</code>. There is no shared JavaScript state to corrupt.</p>
+          <span class="feature-tag">name_attach · MsgSend · MsgReceive</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24"/><circle cx="16" cy="16" r="11"/></svg></div>
+          <h3>HAM self-healing UI</h3>
+          <p>A separate HAM registrar attaches the dashboard process to <code>CONDDEATH</code> and a restart action. When the UI is killed, HAM respawns it while the recorder channel remains untouched.</p>
+          <span class="feature-tag">ham_connect · ham_condition · ham_action_restart</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 25V13M11 25V7M17 25V10M23 25V4M29 25V15"/></svg></div>
+          <h3>Priority, not luck</h3>
+          <p>The recorder runs at <code>SCHED_FIFO</code> priority 45 and capture at 30. UI rendering and synthetic stress are lower-priority work by construction, not by hoping the app gets scheduled in time.</p>
+          <span class="feature-tag">SCHED_FIFO · deterministic priority</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">04</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 6h16v20H8zM12 11h8M12 16h8M12 21h5"/><path d="m21 3 4 3-4 3"/></svg></div>
+          <h3>Pre-roll evidence chain</h3>
+          <p>Thirty to sixty seconds stay in a 3,000-frame RAM ring. An impact or panic trigger copies the past into a sealed event. In the browser proof, the trigger-frame JPEG and telemetry timeline are bound into that same chain.</p>
+          <span class="feature-tag">3,000 frames · trigger visual · incident timeline</span>
+        </article>
+      </div>
+
+      <div class="architecture-split">
+        <div class="code-window" aria-label="QNX evidence chain code excerpt">
+          <div class="code-titlebar"><span><i></i><i></i><i></i></span><b>qnx/src/bb_recorder.c</b><em>QNX target</em></div>
+          <pre><code><span class="c-dim">/* The receiver owns the evidence state. */</span>
+<span class="c-accent">attach</span> = name_attach(NULL, <span class="c-string">"blackbox-recorder"</span>,
+                     NAME_FLAG_ATTACH_GLOBAL);
+
+for (;;) {
+    rcvid = <span class="c-accent">MsgReceive</span>(attach-&gt;chid, &amp;msg,
+                        sizeof(msg), NULL);
+    <span class="c-accent">bb_ingest_frame</span>(msg.frame.seq, msg.frame.ts_ns,
+                    msg.frame.digest, msg.frame.size_bytes,
+                    msg.frame.latency_us);
+    <span class="c-accent">MsgReply</span>(rcvid, EOK, NULL, 0);
+}</code></pre>
+          <div class="code-footer"><span>Frame ingress path</span><span>Zero-copy design left as an optimization; this build copies the fixed digest payload.</span></div>
+        </div>
+
+        <div class="architecture-notes">
+          <span class="panel-kicker">WHY THE SEPARATION MATTERS</span>
+          <div class="note-row"><span>01</span><div><strong>A UI crash is a local fault.</strong><p>The dashboard has no pointer into the recorder's ring buffer. Killing it produces a death event, not a corrupted MP4.</p></div></div>
+          <div class="note-row"><span>02</span><div><strong>The sealer has one narrowly typed job.</strong><p>It accepts one seal message, binds the event window, counts, root, and manifest MAC into an attestation, and writes that result. It does not render, import a codec, or accept network input.</p></div></div>
+          <div class="note-row"><span>03</span><div><strong>An edit becomes visible.</strong><p>Each frame MAC includes its sequence, timestamp, size, latency, digest, and previous chain value. Change one byte and the event root no longer matches.</p></div></div>
+          <div class="note-row"><span>04</span><div><strong>The publish path is crash-aware.</strong><p>The QNX bundle is written into a partial directory, fsynced, then renamed into its final event directory. Power-loss benchmarking is still a target-hardware task.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section truth-section" id="truth" aria-labelledby="truth-title">
+      <div class="truth-card">
+        <div class="truth-main">
+          <p class="eyebrow"><span>04</span> PROOF, NOT THEATRE</p>
+          <h2 id="truth-title">What is real.<br>What is still pending.</h2>
+          <p class="truth-lede">A judge should be able to tell the difference between a working evidence engine and a simulated QNX benchmark. So can you.</p>
+          <div class="truth-actions">
+            <a class="button button-primary" href="#demo">Test the real C engine <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="verifier.html">Verify an exported bundle</a>
+          </div>
+        </div>
+        <div class="truth-columns" id="proof-details">
+          <div class="truth-column">
+            <span class="truth-label good">TESTED HERE</span>
+            <ul>
+              <li><strong>Portable C core</strong><span>SHA-256 and HMAC vectors pass; ASan/UBSan clean.</span></li>
+              <li><strong>Ring and sealing logic</strong><span>Pre-roll, post-roll, sequence gaps, eviction, and mutation rejection exercised.</span></li>
+              <li><strong>Same core in the browser</strong><span>WASM binary built from <code>core/</code>; exported payloads are reverified independently with Web Crypto and Node.</span></li>
+              <li><strong>Guided proof + visual binding</strong><span>One run exercises UI-kill, load, seal, timeline, and mutation rejection. Both verifiers re-hash the 640×360 trigger JPEG and reject missing, altered, or unbound images.</span></li>
+            </ul>
+          </div>
+          <div class="truth-column">
+            <span class="truth-label pending">QNX TARGET · PENDING RUNTIME</span>
+            <ul>
+              <li><strong>Native IPC source</strong><span>QNX APIs are present and host-stub link-checked, not merely named in prose.</span></li>
+              <li><strong>QSTI boot</strong><span>Not run on this host: no QNX SDP license, <code>qcc</code>, or QSTI image is installed.</span></li>
+              <li><strong>No false microsecond claim</strong><span>The browser cannot prove scheduler determinism. A QNX serial log and QEMU run must supply that evidence.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section codelab-section" id="codelab" aria-labelledby="codelab-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span>05</span> REPRODUCE IT</p>
+          <h2 id="codelab-title">From a clean Ubuntu host<br>to a QNX chaos test.</h2>
+        </div>
+        <p class="section-intro">The repository ships a beginner-friendly codelab: install QNX Everywhere, boot QSTI in QEMU, build the native processes, wire HAM, and capture the failure evidence.</p>
+      </div>
+
+      <div class="codelab-steps">
+        <article class="codelab-step"><span>01</span><h3>Install the free QNX toolchain</h3><p>Create a myQNX account, get the non-commercial QNX SDP 8.0 license, and source <code>qnxsdp-env.sh</code>.</p><code class="inline-command">source ~/qnx800/qnxsdp-env.sh</code></article>
+        <article class="codelab-step"><span>02</span><h3>Boot the target</h3><p>Download the QSTI QEMU package, unpack the image, and launch the VM with the documented QEMU arguments.</p><code class="inline-command">./run-qsti.sh</code></article>
+        <article class="codelab-step"><span>03</span><h3>Build and launch</h3><p>Compile the isolated processes and install the startup script inside the QNX target.</p><code class="inline-command">make -C qnx && sh qnx/startup/blackbox.start</code></article>
+        <article class="codelab-step"><span>04</span><h3>Prove the failure</h3><p>Run the kill, stress, impact, and tamper checks. Save the serial log and verify HAM restarted the UI.</p><code class="inline-command">bb_ctl killui && bb_ctl stress && bb_ctl status</code></article>
+      </div>
+
+      <div class="codelab-cta">
+        <div><span class="panel-kicker">PUBLIC SOURCE · REPRODUCIBLE CODELAB</span><p><code>README.md</code>, <code>docs/QNX_SETUP.md</code>, <code>docs/CODELAB.md</code>, and <code>docs/PROOF.md</code> document the target, the toolchain, the architecture, and exactly which claims are verified.</p></div>
+        <div class="codelab-cta-actions">
+          <a class="button button-primary" href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">Open repository <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="https://github.com/NSEVEjk0/blackbox-dash/releases/latest" target="_blank" rel="noopener">Download release ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 2.8 27.4 9v14L16 29.2 4.6 23V9L16 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.3v11.4h5.1c2.8 0 4.4-1.2 4.4-3.3 0-1.5-.9-2.5-2.3-2.9 1.1-.5 1.8-1.4 1.8-2.7 0-1.8-1.4-2.5-3.8-2.5h-5.2Zm2.9 2.2h1.7c.9 0 1.4.3 1.4 1.1s-.5 1.1-1.4 1.1h-1.7v-2.2Zm0 4.2h1.8c.9 0 1.5.4 1.5 1.2s-.5 1.2-1.5 1.2h-1.8v-2.4Z" fill="currentColor"/></svg>
+      </span>
+      <div><strong>BLACKBOX DASH</strong><span>Evidence infrastructure for the moments that matter.</span></div>
+    </div>
+    <div class="footer-meta"><span>QNX 8.0 target · browser digital twin</span><a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/NSEVEjk0/blackbox-dash/releases/latest" target="_blank" rel="noopener">Release</a><a href="#truth">Verification statement</a></div>
+  </footer>
+
+  <dialog class="evidence-dialog" id="evidenceDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div><span class="panel-kicker" id="dialogKicker">SEALED EVIDENCE</span><h2 id="dialogTitle">Incident bundle</h2></div>
+        <button class="dialog-close" id="dialogClose" type="button" aria-label="Close evidence details">×</button>
+      </div>
+      <div class="dialog-body" id="dialogBody"></div>
+    </div>
+  </dialog>
+
+  <noscript><div class="noscript">BlackBox Dash needs JavaScript to run the compiled WASM evidence engine.</div></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
