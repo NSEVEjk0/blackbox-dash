@@ -6,6 +6,7 @@ SANITIZERS ?= -fsanitize=address,undefined -fno-omit-frame-pointer
 
 BUILD := build
 CORE_SRC := core/blackbox_core.c core/bb_sha256.c
+WASM_RUNTIME_SRC := core/bb_wasm_runtime.c
 
 .PHONY: all check test test-sanitize test-wasm test-native test-samples test-site qnx-check wasm clean
 
@@ -90,7 +91,7 @@ wasm: | $(BUILD)
 		-Wl,--export=bb_event_manifest_mac -Wl,--export=bb_event_initial_chain \
 		-Wl,--export=bb_event_post_target -Wl,--export=bb_event_label \
 		-Wl,--export=bb_copy_recent_frames -Wl,--export=bb_copy_event_frames \
-		$(CORE_SRC) -o web/engine.wasm
+	$(WASM_RUNTIME_SRC) $(CORE_SRC) -o web/engine.wasm
 
 clean:
 	rm -rf $(BUILD) web/engine.wasm

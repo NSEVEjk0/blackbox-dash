@@ -26,6 +26,10 @@ Initial public hackathon release.
 - Local, downloaded-production, and live-production Chromium flows.
 - Mobile and tablet overflow checks.
 
+### Fixed
+
+- Added freestanding WASM memory primitives so clean Clang 18 builds no longer fail on linker-emitted `memcpy` calls.
+
 ### Not yet verified
 
 - Native QNX build with `qcc`.
