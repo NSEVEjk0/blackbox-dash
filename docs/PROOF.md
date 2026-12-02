@@ -2,6 +2,7 @@
 
 **Snapshot:** 2026-12-02 UTC
 **Host:** Ubuntu, Linux 7.0.0 x86_64, Node 22.23.3, Clang 21.1.8, Chromium 158
+**CI:** portable suite succeeds on clean Ubuntu 24.04 with distribution Clang 18.1.8
 **QNX status:** native build and runtime are **not yet proven on this host**
 
 **Repository:** <https://github.com/NSEVEjk0/blackbox-dash>
@@ -17,6 +18,7 @@ This page separates what the repository demonstrates today from what still requi
 | Portable evidence core | **Verified** | Ring, pre-roll, post-roll, sequence gaps, eviction, event sealing, mutation rejection |
 | Sanitizers | **Verified** | ASan + UBSan build and run |
 | WASM build | **Verified** | `web/engine.wasm` compiled from `core/` by the Makefile |
+| Clean-runner CI | **Verified** | GitHub Actions runs the portable suite on Ubuntu 24.04 and Clang 18.1.8 |
 | Browser C engine | **Verified** | Headless Chromium boot, ingest, sealing, export, mutation, reset |
 | Guided browser proof | **Verified** | Seven-step traffic-stop run covering UI-kill replay, CPU-load replay, sealing, evidence inspection, timeline rendering, and mutation rejection |
 | Trigger-frame visual binding | **Verified** | 640×360 synthetic JPEG hashed at trigger; digest and metadata bound into a signed C frame; both independent verifiers reject altered, missing, unreferenced, or metadata-mismatched attachments |
@@ -100,6 +102,8 @@ site check: ok (https://blackbox-dash.vercel.app/, headers enforced)
 ```
 
 The production response served `Content-Type: application/wasm` for `engine.wasm` and included the configured CSP, `nosniff`, referrer policy, permissions policy, and HSTS headers. This validates the hosted digital twin and verifier only; it is not QNX execution evidence.
+
+The [`portable-ci` workflow](https://github.com/NSEVEjk0/blackbox-dash/actions/workflows/ci.yml) also installs the distribution Clang toolchain on a clean Ubuntu 24.04 runner and executes `make check` plus the static site check. This catches portable-compiler behavior that can differ from the Clang 21 snapshot host.
 
 ## Trigger-frame visual binding
 
@@ -207,16 +211,17 @@ Fingerprints from the snapshot host after the verified run:
 412a693ae0053d05aaad00abf2e6594d7fbd301acb2fd52858b9515c243245b4  web/engine.wasm
 9beb91b0483fb35cadead4965ef322be6171fe82ca616a76883bb89c114d5477  core/blackbox_core.c
 3640da7d7e543e226d520e7ab4ba17fc87a8ba51c38a100bd78d1684a1260840  core/bb_sha256.c
+19ee3b917964fd88eaacdc0b58077e166cef30de864e1065a475303a42779ece  core/bb_wasm_runtime.c
 a7d96da9b09568b0c4d83443e95d3f27767ca54615ec78bd2d25f692b3f8886b  web/samples/clean.json
 8392fc2cb62cefcb3cdd78cc751e84319dffd62e2d5a5db8c691a7daa4d36bfb  web/samples/tampered.json
-0b4b1c6aed69ee8a633fd813df80b34ac74ad7301a8ac1c8821586b219965a9c  web/app.js
+08d682a70e97f3c2a442af82a20746ed83750f6f50b8b06803611f970905d4ac  web/app.js
 48b14d645eb0f330656d0ff3c93426b2570122ef1f51795f1e63883e0e7f6402  web/index.html
-0065478d82c21f7b5c62f318b36c5a93eca1d700ac058a604f7c327d8087fbba  web/styles.css
+b8f040ef143b9361cc9c1d60e57c405f782bcd600a6f429d65ad69e6c1c02cea  web/styles.css
 b40eab2cd61a6350efa5204c962e092fefd7eef2bf82352f26f466e6e80e469c  web/og-image.png
 afff3ff9ad01253feddd8edd340b1ddaa2f8ab93dfaf0d70107fc3c4cfa7af4d  web/verifier.js
 2227d8c768e1be06e21b46bdf42c60c43c261fd882a92cd15b62ea10150e47d9  web/verifier-app.js
 e229feffa816c1e2bde8e7e9b81aa3d64b79da2d99b55c7df6851517b7955553  web/verifier.html
-f01c56fbb32c0d7efa2834989a86ade495e73fda658eb63668d5022adfc16ac5  tools/verify-bundle.mjs
+aed8ac31241ea56bad27128a67e7700cd0b34b82ba6ed3931cf04ecd2b575de5  tools/verify-bundle.mjs
 dbbdcbd1703c90b9f7d6acd6ebad2999f850b7c891f9267e3f72a5ab3d90050d  tools/check-site.mjs
 3122076b38900aa6231e49e8e17e55808cb53790e9178446ba3e3e4da9008354  tests/browser_test.mjs
 ```
