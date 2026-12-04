@@ -17,7 +17,7 @@ The repository contains:
 - an offline Web Crypto verifier plus a Node CLI that recompute captured payload hashes, visual attachments, every frame MAC, the event root, the manifest MAC, and the native sealer attestation;
 - a guided seven-step proof and a chaos panel that kill the UI, flood the scheduler simulation, trigger impact and traffic-stop events, and run a frame-mutation challenge.
 
-> **Status honesty:** the browser twin and all portable evidence tests pass today. The native QNX source is present and host-stub link-checked, but a real QNX SDP / QSTI build and serial log are still required before claiming a native QNX run. See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger.
+> **Status honesty:** the browser twin and all portable evidence tests pass. The native QNX build and runtime are also proven: a QNX SDP 8.0 `qcc` build of all seven target processes, a `mkqnximage` QEMU disk, a serial log showing QNX 8.0.0 running the recorder/sealer/capture/dashboard/HAM stack, HAM UI-kill restarts (new PID each time), a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (a tampered copy is rejected). See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger and all artifacts.
 
 The repository also includes a ready-to-adapt Devpost description and a sub-three-minute demo script under [`submission/`](submission/README.md). Those materials mark native QNX footage as required rather than substituting the browser twin for it.
 

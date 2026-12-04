@@ -1,0 +1,42 @@
+BlackBox Dash native bundle verification
+=======================================
+verified_utc=2026-12-03T16:29:24Z
+
+--- ORIGINAL: docs/evidence/native/events/1796314917368662 ---
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+NATIVE BUNDLE VERIFIED
+exit=0
+
+--- ORIGINAL: docs/evidence/native/events/1796314917368663 ---
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+NATIVE BUNDLE VERIFIED
+exit=0
+
+
+--- TAMPERED COPY (expected rejection) ---
+tamper_verify_exit=1
+PASS  format
+PASS  sequenceMetadata
+FAIL  frameChain
+FAIL  manifestMac
+PASS  sealerAttestation
+      frame MAC mismatch at frame #43
+      cannot verify manifest root without a valid frame chain
+NATIVE BUNDLE REJECTED
+
+--- ORIGINAL SECOND VERIFY AFTER TAMPER TEST ---
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+NATIVE BUNDLE VERIFIED
+exit=0

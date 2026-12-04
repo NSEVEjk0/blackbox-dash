@@ -2,7 +2,7 @@ QCC ?= qcc
 QNX_ARCH ?= ntox86_64
 QNX_TARGET ?= /nonexistent
 BUILD ?= ../build/qnx
-CFLAGS ?= -Vgcc_$(QNX_ARCH) -O2 -g -std=c11 -Wall -Wextra \
+CFLAGS ?= -Vgcc_$(QNX_ARCH) -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra \
 	-I../core -Isrc -I$(QNX_TARGET)/usr/include
 
 CORE := ../core/blackbox_core.c ../core/bb_sha256.c
@@ -31,11 +31,11 @@ $(BUILD)/bb_dashboard: $(CORE) $(COMMON) src/bb_dashboard.c | $(BUILD)
 $(BUILD)/bb_ctl: $(CORE) $(COMMON) src/bb_ctl.c | $(BUILD)
 	$(QCC) $(CFLAGS) $^ -o $@
 
-$(BUILD)/bb_ham: $(COMMON) src/bb_ham.c | $(BUILD)
+$(BUILD)/bb_ham: ../core/bb_sha256.c $(COMMON) src/bb_ham.c | $(BUILD)
 	$(QCC) $(CFLAGS) $^ -o $@ -lham
 
 $(BUILD)/bb_stress: src/bb_stress.c | $(BUILD)
-	$(QCC) $(CFLAGS) $< -o $@ -lpthread
+	$(QCC) $(CFLAGS) $< -o $@
 
 check:
 	@echo "QCC=$(QCC) QNX_TARGET=$(QNX_TARGET)"

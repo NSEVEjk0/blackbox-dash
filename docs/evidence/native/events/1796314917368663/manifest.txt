@@ -1,0 +1,15 @@
+format=blackbox-dash-qnx/v2
+event_id=1796314917368663
+trigger_type=3
+trigger_ts_ns=132673318717
+sealed_ts_ns=137645091845
+label=traffic stop
+first_seq=1112
+last_seq=3061
+frame_count=1950
+dropped_frames=0
+post_target=150
+bytes=366600
+initial_chain=06bd35c51ef617bd57fe08e4c15d7002b0651455f25b0ed7bc9a7d2676cd7249
+chain_root=ca7de69ec03cd7397e466725adb217c48a71187838929f52997c09d2e27d1128
+manifest_mac=1473fbe7cfdcb63678e4d375540ea76120173682c26cc6652e65065f14d81d6e

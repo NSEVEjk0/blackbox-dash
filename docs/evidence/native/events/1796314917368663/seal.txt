@@ -1,0 +1,10 @@
+format=blackbox-dash-qnx-seal/v1
+event_id=1796314917368663
+first_seq=1112
+last_seq=3061
+sealed_ts_ns=137645091845
+frame_count=1950
+dropped_frames=0
+chain_root=ca7de69ec03cd7397e466725adb217c48a71187838929f52997c09d2e27d1128
+manifest_mac=1473fbe7cfdcb63678e4d375540ea76120173682c26cc6652e65065f14d81d6e
+attestation_mac=af228aa6053b264bca2bc3e7f2b063dccd7e76a85fd7c5c2b19d2663bdb58c16

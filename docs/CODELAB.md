@@ -208,12 +208,12 @@ The UI's sabotage controls are simulations of injected faults, not QNX evidence.
 
 ## Submission checklist
 
-- [ ] `make check` passes on a clean host.
-- [ ] `make -C qnx all` passes with a real `qcc`.
-- [ ] QNX `uname -a` and `pidin` logs are saved.
-- [ ] Dashboard PID changes after HAM restart.
-- [ ] `bb_ctl status` shows the ring advancing across the UI kill.
-- [ ] At least one native event verifies with `tools/verify-native.mjs`.
-- [ ] A copied tampered event is rejected.
-- [ ] The demo video shows QNX, not only the browser twin.
-- [ ] Claims that were not measured are labeled as pending.
+- [x] `make check` passes on a clean host.
+- [x] `make -C qnx all` passes with a real `qcc` (QNX SDP 8.0, gcc_ntox86_64 12.2.0).
+- [x] QNX `uname -a` and `pidin` logs are saved (see `docs/evidence/qnx-serial-native.log`).
+- [x] Dashboard PID changes after HAM restart (5 restarts observed, `380952 → 507928 → 602136 → 786456 → 897048 → 974872`).
+- [x] `bb_ctl status` shows the ring advancing across the UI kill (sequence continued, 0 drops).
+- [x] At least one native event verifies with `tools/verify-native.mjs` (two events, all checks PASS).
+- [x] A copied tampered event is rejected (frame MAC mismatch at frame #43).
+- [ ] The demo video shows QNX, not only the browser twin (serial log exists; video capture is the remaining step).
+- [x] Claims that were not measured are labeled as pending.

@@ -31,6 +31,8 @@ bb_ctl=$QNX_BIN/bb_ctl
 bb_ham=$QNX_BIN/bb_ham
 bb_stress=$QNX_BIN/bb_stress
 blackbox.start=$ROOT/qnx/startup/blackbox.start
+ham=$QNX_TARGET/x86_64/usr/sbin/ham
+libham.so.2=$QNX_TARGET/x86_64/usr/lib/libham.so.2
 EOF
 
 cat > "$WORK/local/snippets/post_start.custom" <<'EOF'

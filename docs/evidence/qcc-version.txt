@@ -1,0 +1,14 @@
+BlackBox Dash QNX toolchain
+Generated: 2026-12-03T16:32:00Z
+
+$ qcc -Vgcc_ntox86_64 --version
+Toolchain:  12.2.0	Version:  gcc_ntox86_64
+	
+
+
+$ command -v qcc
+/root/qnx800/sdp/host/linux/x86_64/usr/bin/qcc
+
+$ command -v mkqnximage
+/root/qnx800/sdp/host/common/bin/mkqnximage
+QNX_TARGET=/root/qnx800/sdp/target/qnx

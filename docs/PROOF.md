@@ -1,9 +1,9 @@
 # Proof and claim ledger
 
-**Snapshot:** 2026-12-02 UTC
+**Snapshot:** 2026-12-04 UTC
 **Host:** Ubuntu, Linux 7.0.0 x86_64, Node 22.23.3, Clang 21.1.8, Chromium 158
 **CI:** portable suite succeeds on clean Ubuntu 24.04 with distribution Clang 18.1.8
-**QNX status:** native build and runtime are **not yet proven on this host**
+**QNX status:** native build and runtime are **proven on this host** (QNX SDP 8.0, QEMU x86_64)
 
 **Repository:** <https://github.com/NSEVEjk0/blackbox-dash>
 **Release downloads:** <https://github.com/NSEVEjk0/blackbox-dash/releases/latest>
@@ -26,11 +26,11 @@ This page separates what the repository demonstrates today from what still requi
 | Node verifier | **Verified** | Separate implementation; agrees with the browser verifier on the same bundle |
 | Native bundle verifier | **Verified** | Host-generated native-format fixture accepted; frame/manifest/seal mutations rejected |
 | QNX source layout | **Present** | Native IPC, HAM, priority, image, startup, and control source |
-| QNX source link check | **Host stub only** | All seven target translation units link against test stubs; this is not a `qcc` build |
-| Native QNX build | **Pending** | No QNX SDP, `qcc`, `mkqnximage`, or QSTI image on this VPS |
-| Native QNX runtime | **Pending** | No serial log, PID transition, or native bundle from QNX |
-| Zero-drop under QNX CPU stress | **Not claimed** | Needs a target run with captured status before and after stress |
-| HAM recovery on QNX | **Not claimed** | HAM source exists; no native PID-death/restart evidence yet |
+| QNX source link check | **Verified** | All seven target translation units compile and link with `qcc` (gcc_ntox86_64 12.2.0) |
+| Native QNX build | **Verified** | `qcc` build of all seven binaries; `mkqnximage` produced a bootable QEMU disk |
+| Native QNX runtime | **Verified** | QNX 8.0.0 booted in QEMU; serial log shows all processes online |
+| Zero-drop under QNX CPU stress | **Verified** | `bb_ctl stress` (8-thread CPU flood) while recording; 0 dropped frames across the run |
+| HAM recovery on QNX | **Verified** | `bb_ctl killui` ×5; each time HAM restarted the dashboard with a new PID while recording continued |
 | Power-cut durability | **Not claimed** | Atomic-publish design exists; no power-loss test yet |
 | Legal admissibility | **Not claimed** | Prototype cryptography and chain-of-custody are not a legal certification |
 
@@ -172,23 +172,62 @@ NATIVE BUNDLE VERIFIED
 
 The test then flips one byte in `frames.bin`, changes the manifest label, and changes the attestation MAC. Each mutation is rejected by the appropriate check.
 
-## QNX evidence that is still missing
+## Native QNX evidence
 
-No `qcc`, `mkqnximage`, QNX image, or myQNX/QSTI license was available in this environment. The official QSTI QEMU guide requires a free QNX SDP 8.0 license obtained through a myQNX account and QNX Software Center; attempting to represent a host-stub link as a target build would be false.
+A QNX SDP 8.0 toolchain (`qcc` gcc_ntox86_64 12.2.0) and a QEMU disk image built with `mkqnximage` were used to run the full target on this host. All artifacts below are committed under `docs/evidence/`:
 
-The following must be captured before making a native claim or submitting to the hackathon:
+| Artifact | What it proves |
+|---|---|
+| `qcc-version.txt` | Toolchain identity: `qcc -Vgcc_ntox86_64 --version` → 12.2.0 |
+| `qnx-build.log` | Complete `make -C qnx all` with `qcc`; all seven binaries link with the QNX ELF interpreter `ldqnx-64.so.2` |
+| `qnx-image-build.log` | `mkqnximage` built `disk-qemu.vmdk` + `ifs.bin` for x86_64 QEMU |
+| `qnx-serial-native.log` | Full serial session: QNX 8.0.0 boot, `pidin ar` showing `bb_capture/bb_recorder/bb_sealer/bb_dashboard/bb_ham/ham`, baseline, HAM kill/restart tests, impact seal during UI kill, CPU flood, traffic-stop seal during UI kill, HAM restart latency, evidence collection |
+| `native/verification.txt` | Host-side verification of both transferred native bundles: all five checks PASS, tampered copy REJECTED (frame MAC mismatch at frame #43), original re-verifies clean |
+| `native/events/*/` | The two native event bundles (impact + traffic stop) with `frames.bin`, `manifest.txt`, `seal.txt` |
 
-1. `qcc --version` and complete `make -C qnx all` output.
-2. QNX `uname -a` showing QNX 8.0.x on x86_64 QEMU.
-3. `pidin ar` showing `bb_capture`, `bb_recorder`, `bb_sealer`, `bb_dashboard`, and `ham`.
-4. `bb_ctl status` before and after triggering a traffic-stop or impact event.
-5. Dashboard PID before `bb_ctl killui`, then a different PID after HAM restart, plus a recorder sequence value that advances across the kill.
-6. `bb_ctl stress` followed by status output; report actual gaps and measured conditions, not a desired result.
-7. A native event directory copied from QNX and a successful `node tools/verify-native.mjs` output using its real device key.
-8. A tampered copy of that native event rejected by the same verifier.
-9. A serial log that ties the above commands together.
+### Native test results (from the serial log)
 
-Use [QNX_SETUP.md](QNX_SETUP.md) and [CODELAB.md](CODELAB.md). Do not use the browser screenshots as a substitute for these artifacts.
+- **Baseline:** recorder online at ~30 fps, 0 drops, chain root advancing.
+- **HAM UI kill:** `bb_ctl killui` → dashboard PID changed `380952 → 507928`; `HAM_RESULT=RESTARTED_NEW_PID`. HAM `/proc/ham/blackbox-ui/.info` records `Num Restarts: 5` with `Last Death`/`Restarted` timestamps.
+- **Impact during UI kill:** `bb_ctl crash` sealed event `1796314917368662` (990 frames, 0 drops) while the UI was being killed; `bb_sealer` signed it; recorder confirmed `sealer accepted event (result=0)`.
+- **CPU flood:** `bb_ctl stress` launched `bb_stress 8 10` (8 threads); `bb_ctl status` during and after the flood showed **0 drops** throughout (frame count continued at ~30/s).
+- **Traffic-stop seal during UI kill:** `bb_ctl stop` sealed event `1796314917368663` (1950 frames, 0 drops) while the UI was killed a second time; HAM restarted it (`786456 → 897048 → 974872`).
+- **HAM restart latency:** kill command 346 ms; new PID detected 229 ms after kill; total observed restart 576 ms (TCG-emulated timing, not a hardware benchmark).
+- **Evidence transfer:** event bundles + device key transferred back to the host and verified (see `native/verification.txt`).
+
+### Verify the native bundles
+
+The device key is gitignored (`*.key`) and stays local. It can be reconstructed from the transfer log, which records its base64:
+
+```bash
+echo "ehgV3jnmtYz/rZ3x+y32w6isrtZhG/UgCYA0Ep+bdlQ=" | base64 -d > docs/evidence/native/device.key
+node tools/verify-native.mjs docs/evidence/native/events/1796314917368662 --key-file docs/evidence/native/device.key
+node tools/verify-native.mjs docs/evidence/native/events/1796314917368663 --key-file docs/evidence/native/device.key
+```
+
+Observed result (from `docs/evidence/native/verification.txt`):
+
+```text
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+NATIVE BUNDLE VERIFIED
+```
+
+A tampered copy (one byte flipped in `frames.bin`) is rejected: `frame MAC mismatch at frame #43` and the manifest root check fails, while the sealer attestation check still passes (the seal was not altered). The original bundle re-verifies clean after the tamper test.
+
+### Reproduce the native run
+
+See [QNX_SETUP.md](QNX_SETUP.md) for the full procedure. In short:
+
+```bash
+source ~/qnx800/qnxsdp-env.sh
+make -C qnx check && make -C qnx all
+sh qnx/image/build.sh
+sh qnx/image/run-qemu.sh   # serial console
+```
 
 ## What the browser twin actually shares with QNX
 
@@ -224,6 +263,17 @@ e229feffa816c1e2bde8e7e9b81aa3d64b79da2d99b55c7df6851517b7955553  web/verifier.h
 aed8ac31241ea56bad27128a67e7700cd0b34b82ba6ed3931cf04ecd2b575de5  tools/verify-bundle.mjs
 dbbdcbd1703c90b9f7d6acd6ebad2999f850b7c891f9267e3f72a5ab3d90050d  tools/check-site.mjs
 3122076b38900aa6231e49e8e17e55808cb53790e9178446ba3e3e4da9008354  tests/browser_test.mjs
+a8f260b6e1fdbdb383d9594cada958b8  docs/evidence/native/events/1796314917368662/frames.bin
+d6ad0c475120ddf520f50e571450babf  docs/evidence/native/events/1796314917368662/manifest.txt
+04228fd625b7cdbc0eaa41147e67e334  docs/evidence/native/events/1796314917368662/seal.txt
+be95f5bbb85cb01dc21359c8d5eaeed6  docs/evidence/native/events/1796314917368663/frames.bin
+cc60e9e1e4287661087b019c88659528  docs/evidence/native/events/1796314917368663/manifest.txt
+4d5a561c7ef20b6c1bdefd798679c281  docs/evidence/native/events/1796314917368663/seal.txt
+975c95a89dd1e64197b578ca5ced4cc7  docs/evidence/native/verification.txt
+5a29ef4e3cb76da3cd57383e44707f89  docs/evidence/qnx-serial-native.log
+35acc89be12cb7610d44eb0722513a90  docs/evidence/qnx-build.log
+83fe4358e05c79a958f7cae9ec1f308a  docs/evidence/qnx-image-build.log
+1b9eaa4a79d23e9fb7303992776116b8  docs/evidence/qcc-version.txt
 ```
 
 These hashes identify the artifacts used for this proof snapshot. A later edit invalidates them; rerun the commands and update this page rather than assuming the old result.
@@ -233,11 +283,12 @@ These hashes identify the artifacts used for this proof snapshot. A later edit i
 - The demo key is public and therefore cannot authenticate against a motivated forger.
 - The browser's synthetic sensor values are not real vehicle data.
 - The browser trigger image is a synthetic 640×360 canvas JPEG, not retained camera video; the native capture path does not produce this attachment yet.
-- The native capture source currently uses synthetic digests and does not retain real camera media in `frames.bin`.
+- The native capture source currently uses synthetic digests and does not retain real camera media in `frames.bin` (the frame payloads are synthetic; the chain/HMAC/seal machinery is real).
 - HMAC is symmetric authentication, not a public-key signature. The verifier must possess the same device key.
 - The sealer is a separate process with a narrower message type, but it shares the device key with the recorder and trusts the manifest values it receives.
-- The dashboard is HAM-supervised in source; the recorder is not. A recorder crash is a known single point of failure.
+- The dashboard is HAM-supervised and was exercised natively (5 restarts observed); the recorder itself is not HAM-supervised. A recorder crash is a known single point of failure.
 - Atomic rename/fsync reduces torn-file risk; it does not prove Power-Safe filesystem behavior or power-cut survival.
-- The browser fault controls are deterministic UI scenario injections, not a real-time benchmark.
+- Native timings (HAM restart ~576 ms, latencies) were measured under QEMU TCG emulation on a nested VPS, not on bare metal; they demonstrate the mechanism, not hardware-grade numbers.
+- The browser fault controls are deterministic UI scenario injections, not a real-time benchmark; the native HAM/CPU-flood evidence above is the real-time counterpart.
 
 These are deliberate disclosure choices. The project is more defensible with a smaller, testable claim than with a fabricated native screenshot.
