@@ -33,6 +33,14 @@ bb_stress=$QNX_BIN/bb_stress
 blackbox.start=$ROOT/qnx/startup/blackbox.start
 ham=$QNX_TARGET/x86_64/usr/sbin/ham
 libham.so.2=$QNX_TARGET/x86_64/usr/lib/libham.so.2
+media/frame_000.jpg=$ROOT/qnx/media/frame_000.jpg
+media/frame_001.jpg=$ROOT/qnx/media/frame_001.jpg
+media/frame_002.jpg=$ROOT/qnx/media/frame_002.jpg
+media/frame_003.jpg=$ROOT/qnx/media/frame_003.jpg
+media/frame_004.jpg=$ROOT/qnx/media/frame_004.jpg
+media/frame_005.jpg=$ROOT/qnx/media/frame_005.jpg
+media/frame_006.jpg=$ROOT/qnx/media/frame_006.jpg
+media/frame_007.jpg=$ROOT/qnx/media/frame_007.jpg
 EOF
 
 cat > "$WORK/local/snippets/post_start.custom" <<'EOF'

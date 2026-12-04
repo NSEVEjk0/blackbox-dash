@@ -160,6 +160,8 @@ const state = {
   tourComplete: false,
   tourToken: 0,
   triggerPending: false,
+  webcam: null,
+  webcamError: null,
 };
 
 const fmtInt = new Intl.NumberFormat("en-US");
@@ -417,7 +419,10 @@ function updateFeed() {
   ui.feedUtc.textContent = new Date().toISOString().slice(11, 19);
   ui.feedSpeed.textContent = String(Math.max(0, Math.round(currentSpeed(now))));
   ui.feedG.textContent = `${currentG(now).toFixed(2)} g`;
-  ui.feedHeading.textContent = state.sceneMode === "traffic" ? "SHOULDER 023°" : "NE 047°";
+  if (state.webcam && state.webcam.readyState >= 2)
+    ui.feedHeading.textContent = "WEBCAM LIVE";
+  else
+    ui.feedHeading.textContent = state.sceneMode === "traffic" ? "SHOULDER 023°" : "NE 047°";
   ui.feedLatency.textContent = `${(state.lastLatencyUs / 1000).toFixed(2)} ms`;
 }
 
@@ -565,6 +570,7 @@ async function resetSimulation() {
 async function boot() {
   seedRing();
   initRenderer();
+  initWebcam();
   addLog("BOOT", "Loading compiled evidence core from engine.wasm", "info");
   try {
     state.engine = await BlackBoxEngine.load("./engine.wasm");
@@ -1746,9 +1752,19 @@ function drawFrame(now) {
   ctx.clearRect(0, 0, width, height);
   ctx.save();
   if (shake > 0) ctx.translate(Math.sin(now * 0.09) * shake, Math.cos(now * 0.14) * shake * 0.5);
-  drawSky(ctx, width, height, horizon, t);
-  const road = drawRoad(ctx, width, height, horizon, t);
-  drawLeadingVehicle(ctx, width, height, horizon, road, t);
+  const webcamLive = state.webcam && state.webcam.readyState >= 2;
+  if (webcamLive) {
+    try {
+      ctx.drawImage(state.webcam, 0, 0, width, height);
+    } catch {
+      webcamLive = false;
+    }
+  }
+  if (!webcamLive) {
+    drawSky(ctx, width, height, horizon, t);
+    const road = drawRoad(ctx, width, height, horizon, t);
+    drawLeadingVehicle(ctx, width, height, horizon, road, t);
+  }
   drawPoliceLights(ctx, width, height, horizon, t);
   drawRain(ctx, width, height, t);
   drawCabin(ctx, width, height);
@@ -1771,6 +1787,28 @@ function initRenderer() {
   if ("ResizeObserver" in window) new ResizeObserver(resizeCanvas).observe(ui.cameraStage);
   else window.addEventListener("resize", resizeCanvas);
   requestAnimationFrame(drawFrame);
+}
+
+function initWebcam() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    state.webcamError = "getUserMedia unavailable";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } })
+    .then((stream) => {
+      const video = document.createElement("video");
+      video.srcObject = stream;
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.style.display = "none";
+      document.body.appendChild(video);
+      video.play().catch(() => {});
+      state.webcam = video;
+    })
+    .catch((err) => {
+      state.webcamError = String(err?.name || err);
+    });
 }
 
 function wireInteractions() {

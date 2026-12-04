@@ -37,8 +37,8 @@ The hosted browser application is a **digital twin**, not a QNX runtime. It comp
 
 | Process | Scheduling | Boundary | Current failure behavior |
 |---|---|---|---|
-| `bb_capture` | `SCHED_FIFO` priority 30 | Sends fixed frame messages to the recorder channel | If capture dies, new frames stop. The recorder is not HAM-supervised, so this is a known limit. |
-| `bb_recorder` | `SCHED_FIFO` priority 45 | Owns `bb_context`, ring, event slots, manifest generation, and event publication | Recorder death stops the evidence chain. Not currently HAM-supervised. |
+| `bb_capture` | `SCHED_FIFO` priority 30 | Sends fixed frame messages to the recorder channel | If capture dies, new frames stop. Capture is not HAM-supervised in this version. |
+| `bb_recorder` | `SCHED_FIFO` priority 45 | Owns `bb_context`, ring, event slots, manifest generation, and event publication | HAM `CONDDEATH` restarts the recorder with a new PID (proven natively with `kill -9`); the restarted recorder begins a fresh in-memory ring. |
 | `bb_sealer` | Default scheduling | Receives one typed seal message, derives an attestation MAC, atomically writes `seal.txt` | If absent, the recorder retries after later frames. The sealed manifest remains valid but an unattested bundle is incomplete from the native verifier's perspective. |
 | `bb_dashboard` | Default scheduling | Status/command client only; writes its PID file | HAM `CONDDEATH` is intended to restart it. Native recovery is pending runtime proof. |
 | `bb_ham` | Default scheduling | Registers the dashboard entity, death condition, and restart action | The registrar exits after registration; HAM owns the policy. |
@@ -65,7 +65,7 @@ The core counts sequence gaps when a later frame arrives with `seq > last_seq + 
 
 For the full byte layout and domain strings, see [evidence-format.md](evidence-format.md).
 
-1. **Payload digest.** The capture source, or the browser bridge, computes SHA-256 over the captured payload. The QNX reference capture source currently generates a deterministic synthetic payload digest. The browser twin retains the synthetic JSON payload itself and exports it with the bundle.
+1. **Payload digest.** The capture source, or the browser bridge, computes SHA-256 over the captured payload. The QNX capture source hashes the actual bytes of media files from `/data/blackbox/media` (seeded from the bundled `qnx/media/` JPEGs) and carries the file name with each frame; if no media is present it falls back to a deterministic synthetic digest. The browser twin retains the synthetic JSON payload itself and exports it with the bundle.
 2. **Frame MAC.** The core hashes a domain string, previous chain value, sequence, timestamp, size, latency, and payload digest, then applies HMAC-SHA256 with the device key. Every field that describes the frame is committed.
 3. **Rolling chain.** The next chain value is `SHA-256(previous_chain || frame_mac)`. Reordering, deleting, or changing a frame breaks the link or final root.
 4. **Manifest MAC.** At seal completion, the core authenticates the event ID, trigger and seal timestamps, sequence window, byte total, type, counts, post-roll target, label, root, and initial chain.
@@ -118,7 +118,7 @@ This is not socket emulation and not a browser worker boundary. The message type
 
 `qnx/src/bb_ham.c` waits for the dashboard PID file, calls `ham_connect`, `ham_attach`, `ham_condition(CONDDEATH)`, and `ham_action_restart`. `qnx/startup/blackbox.start` starts the HAM daemon if needed and starts the registrar after the dashboard has published its PID.
 
-Only the dashboard is supervised in this version. HAM restarting the UI does not restart or repair the recorder. That distinction is intentional in the documentation and prevents a larger claim than the code supports.
+Both the dashboard and the recorder are HAM-supervised. `bb_ham.c` registers two entities (`blackbox-ui` and `blackbox-recorder`) with `CONDDEATH` restart actions. A recorder restart begins a fresh in-memory ring; HAM restores the process, not the pre-crash chain. That distinction is intentional and prevents a larger claim than the code supports.
 
 ### Atomic publish and Power-Safe filesystem
 
@@ -141,7 +141,7 @@ This does not protect against a compromised recorder, a compromised kernel, a de
 | Event metadata changed | Manifest MAC fails | Bundle rejected | Independent verifier rejects |
 | Seal attestation changed | Attestation MAC fails | Native verifier reports failure | Native verifier rejects |
 | Sealer offline at seal time | Recorder retries notification | Status still available | Unattested native bundle is incomplete; no false successful seal |
-| Recorder exits | Chain stops | Dashboard reports unavailable | No current HAM mitigation; documented limit |
+| Recorder exits | Chain stops until HAM restarts it | Dashboard reports unavailable | HAM `CONDDEATH` restart proven natively (`kill -9` → new PID); restarted recorder begins a fresh ring |
 | Power loss during publish | Partial directory remains | New process sees only complete directories in the normal path | Durability not yet measured on QNX |
 | Browser tab reloads | In-memory twin state is lost | Starts a fresh ring | Export the bundle first; this is not persistent storage |
 
@@ -167,7 +167,7 @@ The browser ships a public demo key so the verification flow can be reproduced. 
 
 ## Current media boundary
 
-The browser twin's payload is synthetic JSON plus one synthetic 640×360 trigger JPEG per event. It does not retain a browser video stream. The native capture process currently commits a deterministic digest over synthetic sensor bytes, while the native bundle stores frame records and metadata, not a camera media stream. The native target has no trigger-image attachment yet. A production version needs a camera/audio pipeline that writes encrypted media segments and binds each segment digest into the same chain. This is a real remaining implementation task, not something the browser scene should be used to imply has been completed.
+The browser twin's payload is synthetic JSON plus one synthetic 640×360 trigger JPEG per event. It does not retain a browser video stream. The native capture process hashes the actual bytes of media files from `/data/blackbox/media` (seeded from the bundled `qnx/media/` JPEGs), carries the file name with each frame, and the recorder copies each referenced file into the event bundle's `media/` directory and writes `media_<seq>=<name>:<sha256>` manifest lines. The native verifier re-hashes the bundled files and requires an exact match to both the manifest line and the frame digest. The source imagery is synthetic test frames, not a real camera stream — a production version needs a camera/audio pipeline that writes encrypted media segments and binds each segment digest into the same chain. This remains a real implementation task, not something the synthetic frames should be used to imply has been completed.
 
 ## Production hardening
 

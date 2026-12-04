@@ -1,0 +1,59 @@
+BlackBox Dash native v2 bundle verification
+==========================================
+verified_utc=2026-12-04T07:12:00Z
+host=Ubuntu, Linux 7.0.0 x86_64, Node 22.23.3
+key=32-byte device key from the v2 QEMU run (reconstructed from qnx-serial-v2.log; not committed)
+
+--- ORIGINAL EVENT 1 (impact): 1796367403544790 ---
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+PASS  mediaBinding
+NATIVE BUNDLE VERIFIED
+exit=0
+
+--- ORIGINAL EVENT 2 (traffic stop): 1796367403544791 ---
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+PASS  mediaBinding
+NATIVE BUNDLE VERIFIED
+exit=0
+
+--- TAMPERED COPY 1 (one byte flipped in frames.bin) ---
+tamper_verify_exit=1
+PASS  format
+PASS  sequenceMetadata
+FAIL  frameChain
+FAIL  manifestMac
+PASS  sealerAttestation
+PASS  mediaBinding
+      frame MAC mismatch at frame #1
+      cannot verify manifest root without a valid frame chain
+NATIVE BUNDLE REJECTED
+
+--- TAMPERED COPY 2 (one byte flipped in media/frame_000.jpg) ---
+tamper_verify_exit=1
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+FAIL  mediaBinding
+      media file frame_000.jpg hash does not match the manifest
+NATIVE BUNDLE REJECTED
+
+--- TAMPERED COPY 3 (media/frame_005.jpg deleted) ---
+tamper_verify_exit=1
+PASS  format
+PASS  sequenceMetadata
+PASS  frameChain
+PASS  manifestMac
+PASS  sealerAttestation
+FAIL  mediaBinding
+      media file frame_005.jpg is missing from the bundle
+NATIVE BUNDLE REJECTED

@@ -174,6 +174,7 @@ events/<event_id>/
   frames.bin     fixed 120-byte records
   manifest.txt   key=value ASCII, one value per line
   seal.txt       key=value ASCII, one value per line
+  media/         optional: media files referenced by media_ manifest lines
 ```
 
 `manifest.txt` has this field set for `blackbox-dash-qnx/v2`:
@@ -194,7 +195,10 @@ bytes=...
 initial_chain=<64 hex chars>
 chain_root=<64 hex chars>
 manifest_mac=<64 hex chars>
+media_<seq>=<name>:<sha256>   # zero or more; one per media-bound frame
 ```
+
+`media_<seq>=<name>:<sha256>` lines bind a media file to a frame: `<seq>` is the decimal frame sequence number, `<name>` is the file name inside the bundle's `media/` directory (no path separators, no `:`), and `<sha256>` is the lowercase hex SHA-256 of the file's exact bytes. The verifier must re-hash the referenced file and require an exact match to both the manifest line and the frame's payload digest. These lines are **not** covered by the manifest MAC (unknown keys contribute nothing to the MAC); their authenticity comes from the frame digest binding and the file bytes themselves.
 
 `seal.txt` has this field set for `blackbox-dash-qnx-seal/v1`:
 
@@ -211,7 +215,7 @@ manifest_mac=<64 hex chars>
 attestation_mac=<64 hex chars>
 ```
 
-The parser rejects duplicate keys, missing required keys, unknown line syntax, and a frames file whose size is not a multiple of 120. Unknown keys are ignored and contribute nothing to the MAC; they must not be treated as authenticated data.
+The parser rejects duplicate keys, missing required keys, unknown line syntax, and a frames file whose size is not a multiple of 120. Unknown keys are ignored and contribute nothing to the MAC; they must not be treated as authenticated data. `media_` lines are validated by the mediaBinding check: a malformed line (no `:`, empty name, non-numeric seq), a reference to a frame outside the event, a missing media file, or a hash mismatch is a verification failure.
 
 ## 6. Browser bundle JSON
 
@@ -304,7 +308,7 @@ The normal frame MAC authenticates this JSON payload string. For every v2 bundle
 4. Parse the frame's signed payload and require `visual_sha256`, `visual_mime`, `visual_width`, and `visual_height` to equal the attachment values. When `visual_bytes` is present, require it to equal the decoded byte length.
 5. Reject a frame that references a missing attachment, an attachment that is not referenced by any frame, an unsupported MIME type, invalid dimensions, or malformed base64.
 
-Once those checks pass, the exported JPEG bytes and metadata are bound to the authenticated frame payload. This does not prove that the image came from a camera or that it depicts a real event. The current QNX bundle has no `visual_evidence` analogue yet; it stores only fixed frame records and text metadata.
+Once those checks pass, the exported JPEG bytes and metadata are bound to the authenticated frame payload. This does not prove that the image came from a camera or that it depicts a real event. The native QNX bundle binds real media files through `media_` manifest lines: the capture hashes actual file bytes, the recorder copies each referenced file into the bundle's `media/` directory, and the native verifier's `mediaBinding` check re-hashes the files and requires an exact match to both the manifest line and the frame digest. The native media files are synthetic test JPEGs, not camera footage.
 
 Example vector from `web/samples/clean.json` (generated from the public demo key):
 

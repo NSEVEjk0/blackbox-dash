@@ -28,6 +28,7 @@ typedef struct {
     uint64_t seq;
     uint64_t ts_ns;
     uint8_t digest[BB_SHA256_SIZE];
+    char media_name[40];
 } bb_frame_msg;
 
 typedef struct {

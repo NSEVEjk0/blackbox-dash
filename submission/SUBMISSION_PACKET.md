@@ -66,9 +66,9 @@ The web archive is an exact snapshot of the deployed static app. The source arch
 
 ## Honest limitations
 
-- No QNX SDP, `qcc`, QSTI image, or license was available on this VPS. Native QNX build, HAM recovery, scheduler determinism, zero-drop capture, and power-loss survival are not claimed.
-- The browser trigger image is a synthetic 640×360 canvas JPEG, not retained camera video; the native capture path does not yet produce a visual attachment.
+- Native QNX build, HAM recovery (UI + recorder), zero-drop capture under CPU stress, and real media binding are proven on this host under QNX SDP 8.0 + QEMU (see `docs/PROOF.md`). Power-loss survival and hardware-grade timing are not claimed.
+- The native media binding uses eight bundled synthetic JPEG test frames, not footage from a real camera; the browser trigger image is a synthetic 640×360 canvas JPEG. The hashing, chaining, bundling, and verifier checks are real; the source imagery is synthetic.
 - The demo key is public. HMAC is symmetric authentication, not a public-key signature or secure hardware custody.
-- The recorder itself is not HAM-supervised in this version.
+- Capture itself is not HAM-supervised; a capture death stops new frames until a restart policy is added.
 
 Do not represent the hosted browser twin as native QNX footage.

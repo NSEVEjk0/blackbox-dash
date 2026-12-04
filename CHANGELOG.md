@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.10.0] - 2026-12-04
+
+Native v2 evidence run: real media binding and recorder HAM supervision.
+
+### Added
+
+- Native capture now hashes the actual bytes of media files from `/data/blackbox/media` (seeded from bundled `qnx/media/` JPEGs) and carries the media file name with each frame.
+- Recorder keeps a seq → media-name map, copies referenced media into each event bundle's `media/` directory, and writes `media_<seq>=<name>:<sha256>` manifest lines.
+- Native verifier gained a `mediaBinding` check: re-hashes every bundled media file and requires an exact match to both the manifest line and the frame payload digest.
+- HAM now supervises the recorder as well as the dashboard (`bb_ham.c` registers both entities with `CONDDEATH` restart actions).
+- Browser twin gained an optional real webcam feed (falls back to the synthetic scene when no camera is available).
+- `scripts/native-test-v2.sh`: guest-side v2 test script covering media detection, HAM UI/recorder kills, CPU flood, impact/traffic-stop seals, event media listing, and evidence collection.
+
+### Verified (native, QNX SDP 8.0 + QEMU on this host)
+
+- All seven binaries build with real `qcc`; image rebuilds with the eight bundled JPEGs.
+- Capture reports 8 media files; recorder ingests at ~30 fps with 0 drops.
+- HAM UI kill: dashboard PID `389144 → 507928` (restarted).
+- HAM recorder `kill -9`: recorder PID `376854 → 544790` (restarted).
+- CPU flood: 0 dropped frames throughout.
+- Impact event `1796367403544790` and traffic-stop event `1796367403544791` both verify with all six checks PASS, including `mediaBinding`.
+- Tamper rejections: frame byte flip (frameChain/manifestMac FAIL), media JPEG byte flip (`media file frame_000.jpg hash does not match the manifest`), deleted media file (`media file frame_005.jpg is missing from the bundle`).
+
 ## [0.9.0] - 2026-12-02
 
 Initial public hackathon release.
@@ -32,11 +55,9 @@ Initial public hackathon release.
 
 ### Not yet verified
 
-- Native QNX build with `qcc`.
-- QSTI/QEMU boot and serial evidence.
-- Native HAM restart timing.
-- Native CPU-stress timing and zero-drop behavior.
-- Native camera/audio media retention.
+- Native HAM restart timing on bare metal (measured under QEMU).
+- Native CPU-stress timing on bare metal (0-drop behavior observed under QEMU).
+- Real camera/audio media retention (media binding uses synthetic JPEG test frames).
 - Power-loss survival.
 
 The hosted browser twin is not a substitute for the native evidence required by the hackathon rules.

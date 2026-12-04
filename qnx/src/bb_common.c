@@ -51,6 +51,31 @@ uint64_t bb_now_ns(void)
     return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
 }
 
+long bb_hash_file(const char *path, uint8_t out[BB_SHA256_SIZE])
+{
+    int fd;
+    uint8_t buf[4096];
+    long total = 0;
+    ssize_t n;
+    bb_sha256_ctx ctx;
+
+    if (!path || !out)
+        return -1;
+    fd = open(path, O_RDONLY);
+    if (fd < 0)
+        return -1;
+    bb_sha256_init(&ctx);
+    while ((n = read(fd, buf, sizeof(buf))) > 0) {
+        bb_sha256_update(&ctx, buf, (size_t)n);
+        total += n;
+    }
+    close(fd);
+    if (n < 0)
+        return -1;
+    bb_sha256_final(&ctx, out);
+    return total;
+}
+
 int bb_load_or_create_key(const char *path, uint8_t key[BB_SHA256_SIZE])
 {
     int fd;

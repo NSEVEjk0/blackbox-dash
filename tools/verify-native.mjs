@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { createHash, createHmac } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 
@@ -145,13 +145,14 @@ function attestationMac(manifest, seal, key) {
   return hmacSha256(key, sha256(material));
 }
 
-export function verifyNativeBundle({ framesBuffer, manifestText, sealText }, key) {
+export function verifyNativeBundle({ framesBuffer, manifestText, sealText, mediaFiles = {} }, key) {
   const checks = {
     format: false,
     sequenceMetadata: false,
     frameChain: false,
     manifestMac: false,
     sealerAttestation: false,
+    mediaBinding: false,
   };
   const errors = [];
   let frames;
@@ -232,6 +233,39 @@ export function verifyNativeBundle({ framesBuffer, manifestText, sealText }, key
   }
 
   try {
+    const mediaEntries = [];
+    for (const [key, value] of manifest) {
+      if (key.startsWith("media_")) mediaEntries.push([key, value]);
+    }
+    if (mediaEntries.length > 0) {
+      const bySeq = new Map();
+      for (const frame of frames) bySeq.set(frame.seq, frame);
+      for (const [key, value] of mediaEntries) {
+        const seqText = key.slice("media_".length);
+        const seq = u64(seqText, key).value;
+        const frame = bySeq.get(seq);
+        if (!frame) throw new Error(`${key} references a frame not in the event`);
+        const separator = value.indexOf(":");
+        if (separator <= 0) throw new Error(`${key} must be <name>:<sha256>`);
+        const name = value.slice(0, separator);
+        const hashHex = value.slice(separator + 1);
+        const media = mediaFiles[name];
+        if (!media) throw new Error(`media file ${name} is missing from the bundle`);
+        const mediaHash = sha256(media);
+        if (!mediaHash.equals(hexBytes(hashHex, `${key}.sha256`))) {
+          throw new Error(`media file ${name} hash does not match the manifest`);
+        }
+        if (!frame.sha256.equals(mediaHash)) {
+          throw new Error(`frame ${seqText} digest does not match its media file ${name}`);
+        }
+      }
+    }
+    checks.mediaBinding = true;
+  } catch (error) {
+    errors.push(error.message);
+  }
+
+  try {
     if (manifest.get("event_id") !== seal.get("event_id")) throw new Error("sealer event_id does not match manifest");
     if (manifest.get("first_seq") !== seal.get("first_seq")) throw new Error("sealer first_seq does not match manifest");
     if (manifest.get("last_seq") !== seal.get("last_seq")) throw new Error("sealer last_seq does not match manifest");
@@ -280,7 +314,16 @@ async function main() {
     readFile(path.join(directory, "manifest.txt"), "utf8"),
     readFile(path.join(directory, "seal.txt"), "utf8"),
   ]);
-  const result = verifyNativeBundle({ framesBuffer, manifestText, sealText }, key);
+  const mediaDir = path.join(directory, "media");
+  const mediaFiles = {};
+  try {
+    for (const name of await readdir(mediaDir)) {
+      mediaFiles[name] = await readFile(path.join(mediaDir, name));
+    }
+  } catch {
+    /* no media directory is fine for legacy bundles */
+  }
+  const result = verifyNativeBundle({ framesBuffer, manifestText, sealText, mediaFiles }, key);
   for (const [name, passed] of Object.entries(result.checks)) console.log(`${passed ? "PASS" : "FAIL"}  ${name}`);
   for (const error of result.errors) console.error(`      ${error}`);
   console.log(result.ok ? "NATIVE BUNDLE VERIFIED" : "NATIVE BUNDLE REJECTED");

@@ -95,7 +95,7 @@ Expected sequence:
 
 The PID is evidence. Save the `pidin` output before and after the kill. The dashboard rewrites `/data/blackbox/dashboard.pid` on restart.
 
-**What this does not prove:** the recorder is not HAM-supervised in this version. If the recorder dies, capture stops. The demonstration is about UI isolation, not infinite recorder availability.
+**What this does not prove:** the recorder is HAM-supervised in the current version (the v2 run shows a `kill -9` of the recorder restarted with a new PID), but a recorder restart begins a fresh in-memory ring; HAM restores the process, not the pre-crash chain. Capture itself is not yet HAM-supervised.
 
 ## Checkpoint 5 — flood the CPU
 
@@ -204,16 +204,17 @@ Open <http://127.0.0.1:8080>. The page loads `engine.wasm`, primes 1,800 frames,
 
 Open the sealed event and inspect the 640×360 trigger-frame JPEG. Its bytes were hashed before the event trigger, and that digest plus MIME type, dimensions, and byte count were ingested into a C anchor frame. Download the bundle and load it into `verifier.html`; the six checks include re-hashing the JPEG and matching it to the signed anchor payload. The verifier rejects changed image bytes and changed image metadata. This demonstrates export integrity, not that a browser canvas is a trusted camera.
 
-The UI's sabotage controls are simulations of injected faults, not QNX evidence. The native target does not yet produce a trigger-image attachment or a real media stream. Use the browser only to demonstrate the shared evidence logic and interactive verifier; use the QNX serial log for the native claim.
+The UI's sabotage controls are simulations of injected faults, not QNX evidence. The native target binds real media files (synthetic JPEG test frames) into event bundles via `media_` manifest lines; the native verifier's `mediaBinding` check re-hashes them. Use the browser to demonstrate the shared evidence logic and interactive verifier; use the QNX serial log (`docs/evidence/qnx-serial-v2.log`) for the native claim.
 
 ## Submission checklist
 
 - [x] `make check` passes on a clean host.
 - [x] `make -C qnx all` passes with a real `qcc` (QNX SDP 8.0, gcc_ntox86_64 12.2.0).
 - [x] QNX `uname -a` and `pidin` logs are saved (see `docs/evidence/qnx-serial-native.log`).
-- [x] Dashboard PID changes after HAM restart (5 restarts observed, `380952 → 507928 → 602136 → 786456 → 897048 → 974872`).
+- [x] Dashboard PID changes after HAM restart (5 restarts observed, `380952 → 507928 → 602136 → 786456 → 897048 → 974872`; v2: `389144 → 507928`).
+- [x] Recorder PID changes after HAM restart (v2: `kill -9` → `376854 → 544790`).
 - [x] `bb_ctl status` shows the ring advancing across the UI kill (sequence continued, 0 drops).
-- [x] At least one native event verifies with `tools/verify-native.mjs` (two events, all checks PASS).
-- [x] A copied tampered event is rejected (frame MAC mismatch at frame #43).
+- [x] At least one native event verifies with `tools/verify-native.mjs` (v1: two events, five checks PASS; v2: two events, six checks PASS including `mediaBinding`).
+- [x] A copied tampered event is rejected (frame MAC mismatch at frame #43; v2 tamper tests: frame byte flip, media JPEG byte flip, and deleted media file all rejected).
 - [ ] The demo video shows QNX, not only the browser twin (serial log exists; video capture is the remaining step).
 - [x] Claims that were not measured are labeled as pending.

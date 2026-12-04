@@ -17,7 +17,7 @@ The repository contains:
 - an offline Web Crypto verifier plus a Node CLI that recompute captured payload hashes, visual attachments, every frame MAC, the event root, the manifest MAC, and the native sealer attestation;
 - a guided seven-step proof and a chaos panel that kill the UI, flood the scheduler simulation, trigger impact and traffic-stop events, and run a frame-mutation challenge.
 
-> **Status honesty:** the browser twin and all portable evidence tests pass. The native QNX build and runtime are also proven: a QNX SDP 8.0 `qcc` build of all seven target processes, a `mkqnximage` QEMU disk, a serial log showing QNX 8.0.0 running the recorder/sealer/capture/dashboard/HAM stack, HAM UI-kill restarts (new PID each time), a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (a tampered copy is rejected). See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger and all artifacts.
+> **Status honesty:** the browser twin and all portable evidence tests pass. The native QNX build and runtime are also proven: a QNX SDP 8.0 `qcc` build of all seven target processes, a `mkqnximage` QEMU disk, a serial log showing QNX 8.0.0 running the recorder/sealer/capture/dashboard/HAM stack, HAM UI-kill restarts (new PID each time), a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (a tampered copy is rejected). A second native run adds **real media binding** — capture hashes actual JPEG frame bytes, the recorder copies referenced media into each event bundle and records `media_<seq>=<name>:<sha256>` manifest lines, and the verifier's `mediaBinding` check re-hashes the files and rejects altered or missing media — plus **HAM supervision of the recorder itself** (a `kill -9` of the recorder is detected and restarted with a new PID). See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger and all artifacts.
 
 The repository also includes a ready-to-adapt Devpost description and a sub-three-minute demo script under [`submission/`](submission/README.md). Those materials mark native QNX footage as required rather than substituting the browser twin for it.
 
@@ -92,7 +92,7 @@ The browser demo is a **digital twin**, not a QNX runtime: its camera feed and s
 - **Atomic publish:** native event bundles are written under a partial directory, fsynced, then renamed into the final event directory.
 - **Traffic-stop pre-roll:** the 3,000-frame ring can lock the previous 60 seconds at 30 fps, with post-roll continuing after the trigger.
 
-The recorder itself is not HAM-supervised in this version. A recorder death stops capture; the current claim is about UI failure isolation, not infinite recorder immortality. Production hardening is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#production-hardening).
+Both the dashboard and the recorder are HAM-supervised in this version (proven natively: UI-kill restarts and a recorder `kill -9` restart with a new PID). A recorder restart begins a fresh in-memory ring; HAM restores the process, not the pre-crash chain. Capture itself is not yet HAM-supervised. Production hardening is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#production-hardening).
 
 ## Evidence format
 
@@ -199,7 +199,7 @@ submission/           Devpost text and demo-video script
 
 This is a hackathon prototype, not certified legal evidence or a safety-certified automotive component. It does not yet prove native QNX timing, power-loss durability, or HAM recovery on this host. It uses synthetic capture data. A valid cryptographic result means a bundle is internally consistent under the supplied key; it does not prove the sensor itself was honest or that the key was not compromised.
 
-The native capture path currently commits synthetic payload digests and does not retain a real camera media stream in `frames.bin`. The browser twin exports synthetic JSON payloads so the payload-binding test is inspectable, plus a single synthetic JPEG trigger frame. It does not record full browser video, and the native target does not yet produce the visual attachment. The sealer shares the device key with the recorder and is a process-isolation boundary, not independent key custody. HMAC is symmetric authentication, not a public-key signature. These limits and the missing native evidence are itemized in [docs/PROOF.md](docs/PROOF.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The native media path binds eight bundled synthetic JPEG test frames (`qnx/media/`), not footage from a real camera — the hashing, chaining, bundling, and verifier checks are real, but the source imagery is synthetic. The browser twin exports synthetic JSON payloads so the payload-binding test is inspectable, plus a single synthetic JPEG trigger frame. It does not record full browser video. The sealer shares the device key with the recorder and is a process-isolation boundary, not independent key custody. HMAC is symmetric authentication, not a public-key signature. These limits are itemized in [docs/PROOF.md](docs/PROOF.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 These limits are intentional and visible. The purpose of the project is to make the evidence path auditable, not to make a demo look more finished than it is.
 

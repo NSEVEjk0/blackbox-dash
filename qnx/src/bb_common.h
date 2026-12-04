@@ -8,7 +8,10 @@
 
 #include "blackbox_core.h"
 
+#define BB_MEDIA_ROOT "/data/blackbox/media"
+
 uint64_t bb_now_ns(void);
+long bb_hash_file(const char *path, uint8_t out[BB_SHA256_SIZE]);
 int bb_load_or_create_key(const char *path, uint8_t key[BB_SHA256_SIZE]);
 int bb_mkdir_p(const char *path, unsigned mode);
 int bb_write_all(int fd, const void *buffer, size_t length);

@@ -72,6 +72,27 @@ static void fill_status(bb_status_reply *reply)
     }
 }
 
+/* seq -> media file name map (ring is 3000; 4096 covers it with headroom). */
+#define BB_MEDIA_MAP_SIZE 4096u
+static char g_media_map[BB_MEDIA_MAP_SIZE][40];
+
+static void media_map_set(uint64_t seq, const char *name)
+{
+    size_t len;
+    if (!name || !name[0])
+        return;
+    len = strlen(name);
+    if (len >= 40)
+        len = 39;
+    memcpy(g_media_map[seq % BB_MEDIA_MAP_SIZE], name, len);
+    g_media_map[seq % BB_MEDIA_MAP_SIZE][len] = '\0';
+}
+
+static const char *media_map_get(uint64_t seq)
+{
+    return g_media_map[seq % BB_MEDIA_MAP_SIZE];
+}
+
 static int write_event_bundle(int index)
 {
     char dir[256];
@@ -117,7 +138,6 @@ static int write_event_bundle(int index)
         return -1;
     }
     close(fd);
-    free(frames);
 
     bb_event_label(index, label, (int)sizeof(label));
     {
@@ -170,6 +190,61 @@ static int write_event_bundle(int index)
         return -1;
     }
     close(fd);
+
+    /* Bind real media: copy each referenced file into media/ and append
+     * media_<seq>=<name>:<sha256> lines to the manifest. */
+    {
+        char media_dir[512];
+        uint8_t *fp = frames;
+        int i;
+        snprintf(media_dir, sizeof(media_dir), "%s/media", tmpdir);
+        bb_mkdir_p(media_dir, 0750);
+        for (i = 0; i < frame_count; ++i, fp += BB_FRAME_RECORD_SIZE) {
+            uint64_t fseq;
+            const char *mname;
+            uint8_t mhash[BB_SHA256_SIZE];
+            char mhash_hex[65];
+            char src[192], dst[640], mline[192];
+            long mlen;
+            int mfd;
+            memcpy(&fseq, fp, sizeof(fseq));
+            mname = media_map_get(fseq);
+            if (!mname || !mname[0])
+                continue;
+            snprintf(src, sizeof(src), BB_MEDIA_ROOT "/%s", mname);
+            mlen = bb_hash_file(src, mhash);
+            if (mlen < 0)
+                continue;
+            bb_hex(mhash, sizeof(mhash), mhash_hex);
+            snprintf(dst, sizeof(dst), "%s/%s", media_dir, mname);
+            mfd = open(src, O_RDONLY);
+            if (mfd >= 0) {
+                int ofd = open(dst, O_WRONLY | O_CREAT | O_TRUNC, 0640);
+                if (ofd >= 0) {
+                    uint8_t mbuf[4096];
+                    ssize_t mn;
+                    int ok = 1;
+                    while ((mn = read(mfd, mbuf, sizeof(mbuf))) > 0) {
+                        if (bb_write_all(ofd, mbuf, (size_t)mn) != 0) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    if (mn < 0)
+                        ok = 0;
+                    if (ok)
+                        fsync(ofd);
+                    close(ofd);
+                }
+                close(mfd);
+            }
+            snprintf(mline, sizeof(mline), "media_%llu=%s:%s\n",
+                     (unsigned long long)fseq, mname, mhash_hex);
+            bb_appendf(path, mline);
+        }
+        bb_sync_path(media_dir);
+    }
+    free(frames);
     bb_sync_path(tmpdir);
     if (rename(tmpdir, dir) != 0) {
         fprintf(stderr, "bb_recorder: publish failed: %s\n", strerror(errno));
@@ -245,6 +320,7 @@ int main(void)
         fprintf(stderr, "bb_recorder: name_attach failed: %s\n", strerror(errno));
         return 1;
     }
+    bb_write_pid_file(BB_DATA_ROOT "/recorder.pid", getpid());
     printf("bb_recorder: online; channel=%d pid=%d\n", attach->chid, getpid());
     fflush(stdout);
 
@@ -268,8 +344,10 @@ int main(void)
             if (bb_ingest_frame(msg.frame.seq, msg.frame.ts_ns, msg.frame.digest,
                                 msg.frame.size_bytes, msg.frame.latency_us) != 0)
                 MsgError(rcvid, EINVAL);
-            else
+            else {
+                media_map_set(msg.frame.seq, msg.frame.media_name);
                 MsgReply(rcvid, EOK, NULL, 0);
+            }
             for (index = 0; index < (int)BB_MAX_EVENTS; ++index) {
                 if (bb_event_used(index) &&
                     bb_event_state_value(index) == BB_EVENT_SEALED &&

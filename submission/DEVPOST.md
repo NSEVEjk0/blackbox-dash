@@ -46,9 +46,9 @@ For the browser proof, the trigger path snapshots the synthetic dashcam into a 6
 
 ### Why QNX is the right foundation
 
-The important part is not that a recorder can write a file. It is that the evidence path is isolated from the UI and can be assigned a real-time priority independently of rendering, status polling, and background load. The QNX process graph gives the recorder its own address space, a typed message boundary, and a scheduler policy that does not depend on a web view staying responsive. HAM is used for the failure the user can see immediately: the dashboard process dying.
+The important part is not that a recorder can write a file. It is that the evidence path is isolated from the UI and can be assigned a real-time priority independently of rendering, status polling, and background load. The QNX process graph gives the recorder its own address space, a typed message boundary, and a scheduler policy that does not depend on a web view staying responsive. HAM supervises both the dashboard and the recorder: a killed UI or a `kill -9` of the recorder is detected and restarted with a new PID.
 
-The current code does not claim that a browser timer is a QNX scheduler, that HAM has been measured on this host, or that a host-stub link is a native build. Those claims are tracked in `docs/PROOF.md` and remain pending until a licensed QSTI/QEMU run produces serial evidence.
+The browser twin does not claim to be a QNX scheduler. Native claims are tracked in `docs/PROOF.md` and are backed by serial evidence from a QNX SDP 8.0 `qcc` build and a QEMU run on this host: all seven processes online, HAM UI-kill restarts, HAM recorder `kill -9` restart, a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (tampered copies rejected, including media-file tampering).
 
 ### Differentiation
 
@@ -85,9 +85,8 @@ The most credible demo is not the one with the largest unverified number. It is 
 
 ### What’s next
 
-- Complete the native QSTI/QEMU run and publish serial evidence.
-- HAM-supervise capture and recorder with a power-safe persisted ring.
-- Integrate a real camera/audio pipeline and bind media segment digests into the same chain.
+- HAM-supervise capture with a power-safe persisted ring (dashboard and recorder are already supervised).
+- Integrate a real camera/audio pipeline and bind media segment digests into the same chain (the current media binding uses synthetic JPEG test frames).
 - Provision a protected per-device key or asymmetric signing key.
 - Add trusted time, key identity, retention policy, and legal/privacy controls.
 - Run long-duration stress and power-cut tests on target hardware.
@@ -104,4 +103,4 @@ QNX 8.0 target APIs, C11, QNX native message passing, HAM, `SCHED_FIFO`, WebAsse
 - Codelab: `https://github.com/NSEVEjk0/blackbox-dash/blob/main/docs/CODELAB.md`
 - Downloads: `https://github.com/NSEVEjk0/blackbox-dash/releases/latest`
 
-**Truthful status:** the hosted demo is a browser digital twin using the same portable C core. Its visual and timeline evidence are browser features; they are not yet produced by the native capture path. Native QNX build, HAM recovery, camera capture, and scheduler measurements must be captured from a licensed QNX 8.0 QSTI/QEMU run before they are claimed.
+**Truthful status:** the hosted demo is a browser digital twin using the same portable C core. Its visual and timeline evidence are browser features. The native QNX build, HAM recovery (UI + recorder), zero-drop CPU-stress run, and real media binding are proven on this host under QNX SDP 8.0 + QEMU with serial evidence in `docs/PROOF.md`; the native media files are synthetic JPEG test frames, not camera footage. Power-loss survival and hardware-grade timing are not claimed.

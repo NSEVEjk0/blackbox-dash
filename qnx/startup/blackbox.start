@@ -9,8 +9,14 @@ fi
 export PATH="$BB_BIN:$PATH"
 export BB_UI_CMD="$BB_BIN/bb_dashboard"
 
-mkdir -p /data/blackbox/events
-chmod 0750 /data/blackbox /data/blackbox/events
+mkdir -p /data/blackbox/events /data/blackbox/media
+chmod 0750 /data/blackbox /data/blackbox/events /data/blackbox/media
+
+# Seed real media frames (bundled in /proc/boot/media) if not already present.
+if [ -d /proc/boot/media ] && [ -z "$(ls -A /data/blackbox/media 2>/dev/null)" ]; then
+    cp /proc/boot/media/* /data/blackbox/media/
+    chmod 0640 /data/blackbox/media/*
+fi
 
 if ! pidin | grep -q '[ /]ham[ ]'; then
     ham &
