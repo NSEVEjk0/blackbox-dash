@@ -7,3 +7,5 @@ node_modules/
 *.tmp
 .DS_Store
 qnx-image/
+!docs/evidence/*.log
+!submission/validation/*.log

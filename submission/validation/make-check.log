@@ -1,0 +1,48 @@
+./build/test_core
+core tests: ok
+cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Icore core/blackbox_core.c core/bb_sha256.c tests/test_core.c -o build/test_core_sanitize
+ASAN_OPTIONS=detect_leaks=0 ./build/test_core_sanitize
+core tests: ok
+qnx stub link check: bb_recorder
+qnx stub link check: bb_sealer
+qnx stub link check: bb_capture
+qnx stub link check: bb_dashboard
+qnx stub link check: bb_ctl
+qnx stub link check: bb_ham
+qnx stub link check: bb_stress
+clang --target=wasm32 -nostdlib -O3 -ffreestanding -fno-builtin \
+	-Icore -Wl,--no-entry -Wl,--export-memory -Wl,--initial-memory=4194304 -Wl,--export=__heap_base \
+	-Wl,--export=bb_init -Wl,--export=bb_reset \
+	-Wl,--export=bb_set_event_id_base \
+	-Wl,--export=bb_sha256 \
+	-Wl,--export=bb_ingest_frame -Wl,--export=bb_trigger \
+	-Wl,--export=bb_verify_event -Wl,--export=bb_verify_event_with_digest \
+	-Wl,--export=bb_stat_frames_ingested -Wl,--export=bb_stat_frames_dropped \
+	-Wl,--export=bb_stat_frames_evicted -Wl,--export=bb_stat_events_sealed \
+	-Wl,--export=bb_stat_last_seq -Wl,--export=bb_stat_last_ts_ns \
+	-Wl,--export=bb_stat_ring_count -Wl,--export=bb_stat_ring_capacity \
+	-Wl,--export=bb_stat_last_latency_us -Wl,--export=bb_stat_max_latency_us \
+	-Wl,--export=bb_stat_active_event -Wl,--export=bb_copy_chain \
+	-Wl,--export=bb_event_used -Wl,--export=bb_event_state_value \
+	-Wl,--export=bb_event_type_value -Wl,--export=bb_event_id \
+	-Wl,--export=bb_event_trigger_ts -Wl,--export=bb_event_sealed_ts \
+	-Wl,--export=bb_event_first_seq -Wl,--export=bb_event_last_seq \
+	-Wl,--export=bb_event_bytes -Wl,--export=bb_event_frame_count \
+	-Wl,--export=bb_event_dropped_frames -Wl,--export=bb_event_root \
+	-Wl,--export=bb_event_manifest_mac -Wl,--export=bb_event_initial_chain \
+	-Wl,--export=bb_event_post_target -Wl,--export=bb_event_label \
+	-Wl,--export=bb_copy_recent_frames -Wl,--export=bb_copy_event_frames \
+core/bb_wasm_runtime.c core/blackbox_core.c core/bb_sha256.c -o web/engine.wasm
+node tests/test_wasm.mjs
+wasm tests: ok (40 frames, root 403442925da2…)
+native bundle tests: ok (35 frames, event 4774453532210233345)
+node tools/verify-bundle.mjs web/samples/clean.json
+PASS  format
+PASS  sequenceMetadata
+PASS  payloadDigests
+PASS  frameChain
+PASS  eventRoot
+PASS  manifestMac
+BUNDLE VERIFIED
+tampered sample rejected as expected
+all checks: ok

@@ -1,0 +1,11 @@
+make: Entering directory '/root/blackbox-dash/qnx'
+rm -rf ../build/qnx
+mkdir -p ../build/qnx
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/blackbox_core.c ../core/bb_sha256.c src/bb_common.c src/bb_recorder.c -o ../build/qnx/bb_recorder
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/blackbox_core.c ../core/bb_sha256.c src/bb_common.c src/bb_sealer.c -o ../build/qnx/bb_sealer
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/blackbox_core.c ../core/bb_sha256.c src/bb_common.c src/bb_capture.c -o ../build/qnx/bb_capture
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/blackbox_core.c ../core/bb_sha256.c src/bb_common.c src/bb_dashboard.c -o ../build/qnx/bb_dashboard
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/blackbox_core.c ../core/bb_sha256.c src/bb_common.c src/bb_ctl.c -o ../build/qnx/bb_ctl
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include ../core/bb_sha256.c src/bb_common.c src/bb_ham.c -o ../build/qnx/bb_ham -lham
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -O2 -g -std=c11 -Wall -Wextra -I../core -Isrc -I/root/qnx800/sdp/target/qnx/usr/include src/bb_stress.c -o ../build/qnx/bb_stress
+make: Leaving directory '/root/blackbox-dash/qnx'

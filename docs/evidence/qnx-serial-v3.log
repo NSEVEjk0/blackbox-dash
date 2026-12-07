@@ -1,0 +1,438 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+---> Mounting file systems
+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+---> Starting misc
+bb_sealer: isolated signer online; channel=1 pid=372759
+bb_recorder: online; channel=1 pid=385048
+bb_capture: frame source online at priority 30 (8 media files)bb_dashboard: UI process pid=397338; HAM heartbeat target
+
+{"sample":0,"pid":397338,"frames":0,"drops":0,"ring":0,"last_seq":0,"latency_us":0,"max_latency_us":0,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+bb_ham: blackbox-ui pid 397338 is HAM-supervised
+bb_ham: blackbox-recorder pid 385048 is HAM-supervised
+{"sample":1,"pid":397338,"frames":31,"drops":0,"ring":31,"last_seq":31,"latency_us":1224,"max_latency_us":1500,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":2,"pid":397338,"frames":61,"drops":0,"ring":61,"last_seq":61,"latency_us":1219,"max_latency_us":2035,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":3,"pid":397338,"frames":92,"drops":0,"ring":92,"last_seq":92,"latency_us":864,"max_latency_us":2035,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":4,"pid":397338,"frames":122,"drops":0,"ring":122,"last_seq":122,"latency_us":893,"max_latency_us":2035,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:31
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+bb_dashboard: UI process pid=540690; HAM heartbeat target
+{"sample":0,"pid":540690,"frames":147,"drops":0,"ring":147,"last_seq":147,"latency_us":649,"max_latency_us":11142,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":1,"pid":540690,"frames":178,"drops":0,"ring":178,"last_seq":178,"latency_us":1362,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":2,"pid":540690,"frames":209,"drops":0,"ring":209,"last_seq":209,"latency_us":971,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":3,"pid":540690,"frames":239,"drops":0,"ring":239,"last_seq":239,"latency_us":1071,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":4,"pid":540690,"frames":270,"drops":0,"ring":270,"last_seq":270,"latency_us":1975,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":5,"pid":540690,"frames":301,"drops":0,"ring":301,"last_seq":301,"latency_us":1224,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":6,"pid":540690,"frames":331,"drops":0,"ring":331,"last_seq":331,"latency_us":1208,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+bb_dashboard: UI process pid=593938; HAM heartbeat target
+{"sample":0,"pid":593938,"frames":333,"drops":0,"ring":333,"last_seq":333,"latency_us":545,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":1,"pid":593938,"frames":364,"drops":0,"ring":364,"last_seq":364,"latency_us":1253,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":2,"pid":593938,"frames":394,"drops":0,"ring":394,"last_seq":394,"latency_us":1231,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":3,"pid":593938,"frames":425,"drops":0,"ring":425,"last_seq":425,"latency_us":981,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":4,"pid":593938,"frames":456,"drops":0,"ring":456,"last_seq":456,"latency_us":581,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":5,"pid":593938,"frames":486,"drops":0,"ring":486,"last_seq":486,"latency_us":753,"max_latency_us":20481,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+bb_capture: recorder send failed, reconnecting
+bb_recorder: online; channel=1 pid=639000
+{"sample":6,"pid":593938,"frames":1,"drops":0,"ring":1,"last_seq":517,"latency_us":1297,"max_latency_us":1297,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":7,"pid":593938,"frames":31,"drops":0,"ring":31,"last_seq":547,"latency_us":1269,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":8,"pid":593938,"frames":62,"drops":0,"ring":62,"last_seq":578,"latency_us":891,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":9,"pid":593938,"frames":93,"drops":0,"ring":93,"last_seq":609,"latency_us":566,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":10,"pid":593938,"frames":123,"drops":0,"ring":123,"last_seq":639,"latency_us":596,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":11,"pid":593938,"frames":154,"drops":0,"ring":154,"last_seq":670,"latency_us":1233,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":12,"pid":593938,"frames":184,"drops":0,"ring":184,"last_seq":700,"latency_us":1229,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":13,"pid":593938,"frames":215,"drops":0,"ring":215,"last_seq":731,"latency_us":921,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":14,"pid":593938,"frames":245,"drops":0,"ring":245,"last_seq":761,"latency_us":911,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":15,"pid":593938,"frames":276,"drops":0,"ring":276,"last_seq":792,"latency_us":725,"max_latency_us":1678,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":16,"pid":593938,"frames":307,"drops":0,"ring":307,"last_seq":823,"latency_us":1242,"max_latency_us":5286,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":17,"pid":593938,"frames":337,"drops":0,"ring":337,"last_seq":853,"latency_us":1372,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":18,"pid":593938,"frames":368,"drops":0,"ring":368,"last_seq":884,"latency_us":935,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":19,"pid":593938,"frames":398,"drops":0,"ring":398,"last_seq":914,"latency_us":936,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":20,"pid":593938,"frames":429,"drops":0,"ring":429,"last_seq":945,"latency_us":618,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":21,"pid":593938,"frames":460,"drops":0,"ring":460,"last_seq":976,"latency_us":1249,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":22,"pid":593938,"frames":490,"drops":0,"ring":490,"last_seq":1006,"latency_us":1242,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":23,"pid":593938,"frames":521,"drops":0,"ring":521,"last_seq":1037,"latency_us":891,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":24,"pid":593938,"frames":551,"drops":0,"ring":551,"last_seq":1067,"latency_us":897,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":25,"pid":593938,"frames":582,"drops":0,"ring":582,"last_seq":1098,"latency_us":562,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":26,"pid":593938,"frames":613,"drops":0,"ring":613,"last_seq":1129,"latency_us":1229,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":27,"pid":593938,"frames":643,"drops":0,"ring":643,"last_seq":1159,"latency_us":1274,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":28,"pid":593938,"frames":674,"drops":0,"ring":674,"last_seq":1190,"latency_us":911,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":29,"pid":593938,"frames":704,"drops":0,"ring":704,"last_seq":1220,"latency_us":907,"max_latency_us":11531,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":30,"pid":593938,"frames":735,"drops":0,"ring":735,"last_seq":1251,"latency_us":577,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":31,"pid":593938,"frames":766,"drops":0,"ring":766,"last_seq":1282,"latency_us":1229,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":32,"pid":593938,"frames":796,"drops":0,"ring":796,"last_seq":1312,"latency_us":1203,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":33,"pid":593938,"frames":827,"drops":0,"ring":827,"last_seq":1343,"latency_us":868,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":34,"pid":593938,"frames":857,"drops":0,"ring":857,"last_seq":1373,"latency_us":898,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":35,"pid":593938,"frames":888,"drops":0,"ring":888,"last_seq":1404,"latency_us":605,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":36,"pid":593938,"frames":918,"drops":0,"ring":918,"last_seq":1434,"latency_us":578,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":37,"pid":593938,"frames":949,"drops":0,"ring":949,"last_seq":1465,"latency_us":1247,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":38,"pid":593938,"frames":980,"drops":0,"ring":980,"last_seq":1496,"latency_us":968,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":39,"pid":593938,"frames":1010,"drops":0,"ring":1010,"last_seq":1526,"latency_us":950,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":40,"pid":593938,"frames":1041,"drops":0,"ring":1041,"last_seq":1557,"latency_us":627,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":41,"pid":593938,"frames":1071,"drops":0,"ring":1071,"last_seq":1587,"latency_us":568,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":42,"pid":593938,"frames":1102,"drops":0,"ring":1102,"last_seq":1618,"latency_us":1274,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":43,"pid":593938,"frames":1132,"drops":0,"ring":1132,"last_seq":1648,"latency_us":1227,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":44,"pid":593938,"frames":1163,"drops":0,"ring":1163,"last_seq":1679,"latency_us":904,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":45,"pid":593938,"frames":1194,"drops":0,"ring":1194,"last_seq":1710,"latency_us":571,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":46,"pid":593938,"frames":1224,"drops":0,"ring":1224,"last_seq":1740,"latency_us":561,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":47,"pid":593938,"frames":1255,"drops":0,"ring":1255,"last_seq":1771,"latency_us":202,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":48,"pid":593938,"frames":1285,"drops":0,"ring":1285,"last_seq":1801,"latency_us":237,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":49,"pid":593938,"frames":1316,"drops":0,"ring":1316,"last_seq":1832,"latency_us":873,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":50,"pid":593938,"frames":1346,"drops":0,"ring":1346,"last_seq":1862,"latency_us":881,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":51,"pid":593938,"frames":1377,"drops":0,"ring":1377,"last_seq":1893,"latency_us":572,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":52,"pid":593938,"frames":1407,"drops":0,"ring":1407,"last_seq":1923,"latency_us":578,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":53,"pid":593938,"frames":1438,"drops":0,"ring":1438,"last_seq":1954,"latency_us":237,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":54,"pid":593938,"frames":1469,"drops":0,"ring":1469,"last_seq":1985,"latency_us":926,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":55,"pid":593938,"frames":1499,"drops":0,"ring":1499,"last_seq":2015,"latency_us":914,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":56,"pid":593938,"frames":1530,"drops":0,"ring":1530,"last_seq":2046,"latency_us":574,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":57,"pid":593938,"frames":1560,"drops":0,"ring":1560,"last_seq":2076,"latency_us":584,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":58,"pid":593938,"frames":1591,"drops":0,"ring":1591,"last_seq":2107,"latency_us":249,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":59,"pid":593938,"frames":1621,"drops":0,"ring":1621,"last_seq":2137,"latency_us":362,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":60,"pid":593938,"frames":1652,"drops":0,"ring":1652,"last_seq":2168,"latency_us":963,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":61,"pid":593938,"frames":1683,"drops":0,"ring":1683,"last_seq":2199,"latency_us":613,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":62,"pid":593938,"frames":1713,"drops":0,"ring":1713,"last_seq":2229,"latency_us":590,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":63,"pid":593938,"frames":1744,"drops":0,"ring":1744,"last_seq":2260,"latency_us":259,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":64,"pid":593938,"frames":1774,"drops":0,"ring":1774,"last_seq":2290,"latency_us":244,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":65,"pid":593938,"frames":1805,"drops":0,"ring":1805,"last_seq":2321,"latency_us":881,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":66,"pid":593938,"frames":1835,"drops":0,"ring":1835,"last_seq":2351,"latency_us":965,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":67,"pid":593938,"frames":1866,"drops":0,"ring":1866,"last_seq":2382,"latency_us":630,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":68,"pid":593938,"frames":1897,"drops":0,"ring":1897,"last_seq":2413,"latency_us":244,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":69,"pid":593938,"frames":1927,"drops":0,"ring":1927,"last_seq":2443,"latency_us":234,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":70,"pid":593938,"frames":1958,"drops":0,"ring":1958,"last_seq":2474,"latency_us":933,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":71,"pid":593938,"frames":1988,"drops":0,"ring":1988,"last_seq":2504,"latency_us":900,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":72,"pid":593938,"frames":2019,"drops":0,"ring":2019,"last_seq":2535,"latency_us":591,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":73,"pid":593938,"frames":2049,"drops":0,"ring":2049,"last_seq":2565,"latency_us":573,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":74,"pid":593938,"frames":2080,"drops":0,"ring":2080,"last_seq":2596,"latency_us":246,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":75,"pid":593938,"frames":2111,"drops":0,"ring":2111,"last_seq":2627,"latency_us":908,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":76,"pid":593938,"frames":2141,"drops":0,"ring":2141,"last_seq":2657,"latency_us":917,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":77,"pid":593938,"frames":2172,"drops":0,"ring":2172,"last_seq":2688,"latency_us":603,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":78,"pid":593938,"frames":2202,"drops":0,"ring":2202,"last_seq":2718,"latency_us":643,"max_latency_us":14269,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":79,"pid":593938,"frames":2233,"drops":0,"ring":2233,"last_seq":2749,"latency_us":260,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":80,"pid":593938,"frames":2264,"drops":0,"ring":2264,"last_seq":2780,"latency_us":927,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":81,"pid":593938,"frames":2294,"drops":0,"ring":2294,"last_seq":2810,"latency_us":925,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":82,"pid":593938,"frames":2325,"drops":0,"ring":2325,"last_seq":2841,"latency_us":633,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":83,"pid":593938,"frames":2355,"drops":0,"ring":2355,"last_seq":2871,"latency_us":591,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":84,"pid":593938,"frames":2386,"drops":0,"ring":2386,"last_seq":2902,"latency_us":304,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":85,"pid":593938,"frames":2416,"drops":0,"ring":2416,"last_seq":2932,"latency_us":249,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":86,"pid":593938,"frames":2447,"drops":0,"ring":2447,"last_seq":2963,"latency_us":908,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":87,"pid":593938,"frames":2478,"drops":0,"ring":2478,"last_seq":2994,"latency_us":586,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":88,"pid":593938,"frames":2508,"drops":0,"ring":2508,"last_seq":3024,"latency_us":577,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":89,"pid":593938,"frames":2539,"drops":0,"ring":2539,"last_seq":3055,"latency_us":248,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":90,"pid":593938,"frames":2569,"drops":0,"ring":2569,"last_seq":3085,"latency_us":285,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":91,"pid":593938,"frames":2600,"drops":0,"ring":2600,"last_seq":3116,"latency_us":905,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":92,"pid":593938,"frames":2631,"drops":0,"ring":2631,"last_seq":3147,"latency_us":571,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":93,"pid":593938,"frames":2661,"drops":0,"ring":2661,"last_seq":3177,"latency_us":579,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":94,"pid":593938,"frames":2692,"drops":0,"ring":2692,"last_seq":3208,"latency_us":241,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":95,"pid":593938,"frames":2723,"drops":0,"ring":2723,"last_seq":3239,"latency_us":914,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":96,"pid":593938,"frames":2753,"drops":0,"ring":2753,"last_seq":3269,"latency_us":915,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":97,"pid":593938,"frames":2784,"drops":0,"ring":2784,"last_seq":3300,"latency_us":576,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":98,"pid":593938,"frames":2814,"drops":0,"ring":2814,"last_seq":3330,"latency_us":586,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":99,"pid":593938,"frames":2845,"drops":0,"ring":2845,"last_seq":3361,"latency_us":289,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":100,"pid":593938,"frames":2876,"drops":0,"ring":2876,"last_seq":3392,"latency_us":955,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":101,"pid":593938,"frames":2907,"drops":0,"ring":2907,"last_seq":3423,"latency_us":629,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":102,"pid":593938,"frames":2937,"drops":0,"ring":2937,"last_seq":3453,"latency_us":631,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":103,"pid":593938,"frames":2968,"drops":0,"ring":2968,"last_seq":3484,"latency_us":662,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":104,"pid":593938,"frames":2999,"drops":0,"ring":2999,"last_seq":3515,"latency_us":966,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":105,"pid":593938,"frames":3029,"drops":0,"ring":3000,"last_seq":3545,"latency_us":941,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":106,"pid":593938,"frames":3060,"drops":0,"ring":3000,"last_seq":3576,"latency_us":671,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":107,"pid":593938,"frames":3090,"drops":0,"ring":3000,"last_seq":3606,"latency_us":593,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":108,"pid":593938,"frames":3121,"drops":0,"ring":3000,"last_seq":3637,"latency_us":149,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":109,"pid":593938,"frames":3153,"drops":0,"ring":3000,"last_seq":3669,"latency_us":552,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":110,"pid":593938,"frames":3185,"drops":0,"ring":3000,"last_seq":3701,"latency_us":869,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":111,"pid":593938,"frames":3216,"drops":0,"ring":3000,"last_seq":3732,"latency_us":520,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":112,"pid":593938,"frames":3248,"drops":0,"ring":3000,"last_seq":3764,"latency_us":782,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":113,"pid":593938,"frames":3279,"drops":0,"ring":3000,"last_seq":3795,"latency_us":479,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":114,"pid":593938,"frames":3311,"drops":0,"ring":3000,"last_seq":3827,"latency_us":861,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":115,"pid":593938,"frames":3343,"drops":0,"ring":3000,"last_seq":3859,"latency_us":188,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":116,"pid":593938,"frames":3374,"drops":0,"ring":3000,"last_seq":3890,"latency_us":712,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":117,"pid":593938,"frames":3406,"drops":0,"ring":3000,"last_seq":3922,"latency_us":412,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":118,"pid":593938,"frames":3437,"drops":0,"ring":3000,"last_seq":3953,"latency_us":923,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":119,"pid":593938,"frames":3467,"drops":0,"ring":3000,"last_seq":3983,"latency_us":920,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":120,"pid":593938,"frames":3498,"drops":0,"ring":3000,"last_seq":4014,"latency_us":623,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":121,"pid":593938,"frames":3528,"drops":0,"ring":3000,"last_seq":4044,"latency_us":634,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":122,"pid":593938,"frames":3559,"drops":0,"ring":3000,"last_seq":4075,"latency_us":265,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":123,"pid":593938,"frames":3590,"drops":0,"ring":3000,"last_seq":4106,"latency_us":923,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":124,"pid":593938,"frames":3620,"drops":0,"ring":3000,"last_seq":4136,"latency_us":1101,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":125,"pid":593938,"frames":3651,"drops":0,"ring":3000,"last_seq":4167,"latency_us":730,"max_latency_us":15424,"active_event":-1,"sealed":0,"event_id":0,"event_state":0,"root":"0000000000000000000000000000000000000000000000000000000000000000"}
+{"sample":126,"pid":593938,"frames":3682,"drops":0,"ring":3000,"last_seq":4198,"latency_us":232,"max_latency_us":15424,"active_event":0,"sealed":0,"event_id":1796668798639000,"event_state":0,"root":"605e3d830a2f1a4d195f96f6fcd98d0f5720635d2e5692ea406c3dd1e6397809"}
+{"sample":127,"pid":593938,"frames":3712,"drops":0,"ring":3000,"last_seq":4228,"latency_us":267,"max_latency_us":15424,"active_event":0,"sealed":0,"event_id":1796668798639000,"event_state":0,"root":"f7c45a76bc40d8f2494e93a88e3d849b41feaec38b7a698475dfbbaec6797856"}
+{"sample":128,"pid":593938,"frames":3743,"drops":0,"ring":3000,"last_seq":4259,"latency_us":884,"max_latency_us":19184,"active_event":0,"sealed":0,"event_id":1796668798639000,"event_state":0,"root":"ada016aa4dbbcc8bdcad0effc0b91d6c021a0d878cbaff6aae3bf5f09b7e20de"}
+bb_recorder: sealed event 1796668798639000 at /data/blackbox/events/1796668798639000
+bb_sealer: signed event 1796668798639000
+bb_recorder: sealer accepted event 1796668798639000 (result=0)
+{"sample":129,"pid":593938,"frames":3774,"drops":0,"ring":3000,"last_seq":4290,"latency_us":607,"max_latency_us":145252,"active_event":-1,"sealed":1,"event_id":1796668798639000,"event_state":1,"root":"caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb"}
+{"sample":130,"pid":593938,"frames":3804,"drops":0,"ring":3000,"last_seq":4320,"latency_us":605,"max_latency_us":145252,"active_event":-1,"sealed":1,"event_id":1796668798639000,"event_state":1,"root":"caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb"}
+{"sample":131,"pid":593938,"frames":3835,"drops":0,"ring":3000,"last_seq":4351,"latency_us":387,"max_latency_us":145252,"active_event":-1,"sealed":1,"event_id":1796668798639000,"event_state":1,"root":"caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb"}
+{"sample":132,"pid":593938,"frames":3866,"drops":0,"ring":3000,"last_seq":4382,"latency_us":1557,"max_latency_us":145252,"active_event":-1,"sealed":1,"event_id":1796668798639000,"event_state":1,"root":"caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb"}
+{"sample":133,"pid":593938,"frames":3896,"drops":0,"ring":3000,"last_seq":4412,"latency_us":942,"max_latency_us":145252,"active_event":1,"sealed":1,"event_id":1796668798639001,"event_state":0,"root":"e1aafa7c080abc7d38b42b65a0e004684ad34f35f33bddca2bce079796b0c1df"}
+{"sample":134,"pid":593938,"frames":3927,"drops":0,"ring":3000,"last_seq":4443,"latency_us":603,"max_latency_us":145252,"active_event":1,"sealed":1,"event_id":1796668798639001,"event_state":0,"root":"6e8d7aee10119145a1f5556128238e0314919ea0da5283c66c4804b138a5c8f3"}
+{"sample":135,"pid":593938,"frames":3958,"drops":0,"ring":3000,"last_seq":4474,"latency_us":319,"max_latency_us":145252,"active_event":1,"sealed":1,"event_id":1796668798639001,"event_state":0,"root":"a2165b7654a294eab7655d3bdcbf33f523fd63e51868a4c6611eaacd90d2353e"}
+{"sample":136,"pid":593938,"frames":3988,"drops":0,"ring":3000,"last_seq":4504,"latency_us":256,"max_latency_us":145252,"active_event":1,"sealed":1,"event_id":1796668798639001,"event_state":0,"root":"8d114e5327b5e63440bc7480554b0aaf5a7e1867e7eab364bf67ef759d806b4e"}
+{"sample":137,"pid":593938,"frames":4019,"drops":0,"ring":3000,"last_seq":4535,"latency_us":982,"max_latency_us":145252,"active_event":1,"sealed":1,"event_id":1796668798639001,"event_state":0,"root":"1be64e3e14aac535facf4fcc59cfa40c93810c84afabd26fa4ff369df7ae5e34"}
+bb_recorder: sealed event 1796668798639001 at /data/blackbox/events/1796668798639001
+bb_sealer: signed event 1796668798639001
+bb_recorder: sealer accepted event 1796668798639001 (result=0)
+{"sample":138,"pid":593938,"frames":4049,"drops":0,"ring":3000,"last_seq":4565,"latency_us":973,"max_latency_us":226188,"active_event":-1,"sealed":2,"event_id":1796668798639001,"event_state":1,"root":"9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92"}
+{"sample":139,"pid":593938,"frames":4080,"drops":0,"ring":3000,"last_seq":4596,"latency_us":914,"max_latency_us":226188,"active_event":-1,"sealed":2,"event_id":1796668798639001,"event_state":1,"root":"9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92"}
+{"sample":140,"pid":593938,"frames":4111,"drops":0,"ring":3000,"last_seq":4627,"latency_us":310,"max_latency_us":226188,"active_event":-1,"sealed":2,"event_id":1796668798639001,"event_state":1,"root":"9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92"}
+{"sample":141,"pid":593938,"frames":4141,"drops":0,"ring":3000,"last_seq":4657,"latency_us":239,"max_latency_us":226188,"active_event":-1,"sealed":2,"event_id":1796668798639001,"event_state":1,"root":"9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92"}
+bb_recorder: sealed event 1796668798639002 at /data/blackbox/events/1796668798639002
+bb_sealer: signed event 1796668798639002
+bb_recorder: sealer accepted event 1796668798639002 (result=0)
+{"sample":142,"pid":593938,"frames":4172,"drops":0,"ring":3000,"last_seq":4688,"latency_us":899,"max_latency_us":226188,"active_event":-1,"sealed":3,"event_id":1796668798639002,"event_state":1,"root":"79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51"}
+{"sample":143,"pid":593938,"frames":4202,"drops":0,"ring":3000,"last_seq":4718,"latency_us":920,"max_latency_us":226188,"active_event":-1,"sealed":3,"event_id":1796668798639002,"event_state":1,"root":"79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51"}
+{"sample":144,"pid":593938,"frames":4233,"drops":0,"ring":3000,"last_seq":4749,"latency_us":594,"max_latency_us":226188,"active_event":-1,"sealed":3,"event_id":1796668798639002,"event_state":1,"root":"79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51"}
+V3_TEST_COMPLETE
+BlackBox Dash native QNX 8.0 evidence v3
+==========================================
+Mon Dec  7 18:39:46 UTC 2026
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+READY_WAIT_ATTEMPTS=0
+
+===== BASELINE =====
+total 64
+-rw-r-----  1 root root 4439 2026-12-07 18:39 frame_000.jpg
+-rw-r-----  1 root root 4542 2026-12-07 18:39 frame_001.jpg
+-rw-r-----  1 root root 4533 2026-12-07 18:39 frame_002.jpg
+-rw-r-----  1 root root 4514 2026-12-07 18:39 frame_003.jpg
+-rw-r-----  1 root root 4451 2026-12-07 18:39 frame_004.jpg
+-rw-r-----  1 root root 4576 2026-12-07 18:39 frame_005.jpg
+-rw-r-----  1 root root 4548 2026-12-07 18:39 frame_006.jpg
+-rw-r-----  1 root root 4529 2026-12-07 18:39 frame_007.jpg
+frames=143 drops=0 ring=143/3000 last_seq=143 latency=1021us max=11142us active=-1 sealed=0 chain=c3093c067b25a51bd3e9b1442a5c6c1eb37335c6ba3a99528c3710220d4286cf
+
+===== HAM UI KILL 1 =====
+bbctl: requested HAM recovery of dashboard (rc=256)
+DASH_BEFORE=397338 DASH_AFTER=540690
+HAM_UI_RESULT=RESTARTED_NEW_PID
+frames=329 drops=0 ring=329/3000 last_seq=329 latency=941us max=20481us active=-1 sealed=0 chain=2002fb4df943f4e735b4258aa9f1c0d175e703d927e31cefadca3530db329146
+
+===== HAM UI KILL 2 =====
+bbctl: requested HAM recovery of dashboard (rc=256)
+DASH_BEFORE=540690 DASH_AFTER=593938
+HAM_UI_RESULT_2=RESTARTED_NEW_PID
+frames=514 drops=0 ring=514/3000 last_seq=514 latency=1222us max=20481us active=-1 sealed=0 chain=5368ab639b4f882999bb89de99cfcf7135848e0b2a0cb3365aea64bc494b1c4a
+
+===== HAM RECORDER KILL =====
+REC_BEFORE=385048 REC_AFTER=639000
+HAM_RECORDER_RESULT=RESTARTED_NEW_PID
+frames=241 drops=0 ring=241/3000 last_seq=757 latency=1526us max=1678us active=-1 sealed=0 chain=fa3ae6195798285a50e18d767126a66566b85d0985d7ba6466b89a5ad7a30d7c
+
+===== WAIT FOR RING REFILL AFTER RECORDER RESTART =====
+RING_REFILL_WAIT=95s
+frames=3092 drops=0 ring=3000/3000 last_seq=3608 latency=1032us max=15424us active=-1 sealed=0 chain=205b2c62aa64da3ca4eb9ed477d03ea1db98af3a3c449b0dd81244149ef76e95
+
+===== CPU FLOOD =====
+frames=3093 drops=0 ring=3000/3000 last_seq=3609 latency=716us max=15424us active=-1 sealed=0 chain=0f6ea8ea8b2f5fab6e1c4633b38427bd57534a1dfacae6efa5404256221bea9e
+bbctl: launched CPU flood (rc=0)
+FLOOD_SAMPLE=1
+frames=3158 drops=0 ring=3000/3000 last_seq=3674 latency=865us max=15424us active=-1 sealed=0 chain=cda28628a7699d4847c3bfea513efaa05a505632be7d384b43ddc744defc77f2
+FLOOD_SAMPLE=2
+frames=3230 drops=0 ring=3000/3000 last_seq=3746 latency=909us max=15424us active=-1 sealed=0 chain=53803b638fc049799622ba6830a5e42482a1dbb7338e14dce5dcbd44c9df6068
+FLOOD_SAMPLE=3
+frames=3302 drops=0 ring=3000/3000 last_seq=3818 latency=1430us max=15424us active=-1 sealed=0 chain=59f28b65bd53e2d410259456b1ec882f33b4c481dd744061ef2f8fe9083da428
+FLOOD_SAMPLE=4
+frames=3375 drops=0 ring=3000/3000 last_seq=3891 latency=2530us max=15424us active=-1 sealed=0 chain=5d1ef5d19e6ea31b72898899bf40aa639c27e57754e7f6193c38b2d456e59a43
+FLOOD_SAMPLE=5
+frames=3426 drops=0 ring=3000/3000 last_seq=3942 latency=580us max=15424us active=-1 sealed=0 chain=1f7248e3fa0db5366500c5b550f44e01223ca748052c01dd592903c108fe9494
+FLOOD_COMPLETE
+frames=3667 drops=0 ring=3000/3000 last_seq=4183 latency=358us max=15424us active=-1 sealed=0 chain=f4daf84125672ca8abf9f629d1d854018f6c6ab05785695cdfd6394b8a3507fc
+
+===== IMPACT SEAL =====
+event=1796668798639000 state=0 frames=900 drops=0 root=e0f2444e55f6c495d9b417b3126db94b33976d2b2989434ecdb854f779859540
+frames=3879 drops=0 ring=3000/3000 last_seq=4395 latency=602us max=145252us active=-1 sealed=1 chain=c45c1f2e5cb955d3cf1fdd51739db69c7aa8dfeb124054ebfc21eb207b88b5f4
+event=1796668798639000 type=1 state=1 frames=990 drops=0 root=caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb
+
+===== TRAFFIC-STOP SEAL =====
+event=1796668798639001 state=0 frames=1800 drops=0 root=c45c1f2e5cb955d3cf1fdd51739db69c7aa8dfeb124054ebfc21eb207b88b5f4
+frames=4150 drops=0 ring=3000/3000 last_seq=4666 latency=271us max=226188us active=-1 sealed=2 chain=b38d36a507203c42146c6bcbd552f0b5a112b6f7b5024c01a2a76f54ae35e654
+event=1796668798639001 type=3 state=1 frames=1950 drops=0 root=9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92
+
+===== MANUAL SEAL =====
+event=1796668798639002 state=1 frames=1800 drops=0 root=79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51
+frames=4242 drops=0 ring=3000/3000 last_seq=4758 latency=609us max=226188us active=-1 sealed=3 chain=a5417d0b0d41283caa6398fb63737ee8d222ea7e1aba0f8077465cc1339930fe
+event=1796668798639002 type=0 state=1 frames=1800 drops=0 root=79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51
+
+===== EVENT FILES =====
+1796668798639000
+1796668798639001
+1796668798639002
+--- EVENT_DIR=/data/blackbox/events/1796668798639000
+format=blackbox-dash-qnx/v2
+event_id=1796668798639000
+trigger_type=1
+trigger_ts_ns=165313493450
+sealed_ts_ns=168302254920
+label=4.5G crash
+first_seq=3285
+last_seq=4274
+frame_count=990
+dropped_frames=0
+post_target=90
+bytes=4471321
+initial_chain=fe4b66222bd78382f7203660713396f7a9dcb9c6270fa89c9f8d80bb64244b50
+chain_root=caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb
+manifest_mac=5462fd43f9078f1f127c8fc8f40efc71f98143b0f09b7062722669b3bbfd0e26
+media_3285=frame_004.jpg:9a6f07381443bcecbb6f3b3ef0dbd9bcfeced777e6fde7cf51fb6b34feee1a48
+media_3286=frame_005.jpg:2d5e83a13f85c10b5800453b7f6952cbb81ec5fa50357fdc3e0e4ff8653c09c7
+/data/blackbox/events/1796668798639000/media/frame_004.jpg
+/data/blackbox/events/1796668798639000/media/frame_005.jpg
+/data/blackbox/events/1796668798639000/media/frame_006.jpg
+/data/blackbox/events/1796668798639000/media/frame_007.jpg
+/data/blackbox/events/1796668798639000/media/frame_000.jpg
+/data/blackbox/events/1796668798639000/media/frame_001.jpg
+/data/blackbox/events/1796668798639000/media/frame_002.jpg
+/data/blackbox/events/1796668798639000/media/frame_003.jpg
+format=blackbox-dash-qnx-seal/v1
+event_id=1796668798639000
+first_seq=3285
+last_seq=4274
+sealed_ts_ns=168302254920
+frame_count=990
+dropped_frames=0
+chain_root=caca1813e4ec38e3482c0635a8b72083437ff49bac240cc738f48b9e6b4c5ccb
+manifest_mac=5462fd43f9078f1f127c8fc8f40efc71f98143b0f09b7062722669b3bbfd0e26
+attestation_mac=8ee056cf0af3625ef8b8c00976288a537f13df0a1f3915377af3b0886aa92921
+--- EVENT_DIR=/data/blackbox/events/1796668798639001
+format=blackbox-dash-qnx/v2
+event_id=1796668798639001
+trigger_type=3
+trigger_ts_ns=172365314251
+sealed_ts_ns=177335233239
+label=traffic stop
+first_seq=2596
+last_seq=4545
+frame_count=1950
+dropped_frames=0
+post_target=150
+bytes=8807133
+{"sample":145,"pid":593938,"frames":4261,"drops":0,"ring":3000,"last_seq":4777,"latency_us":243,"max_latency_us":226188,"active_event":-1,"sealed":3,"event_id":1796668798639002,"event_state":1,"root":"79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51"}
+initial_chain=0c69fd3d654a888f7f7bf865b46552a913b124ab6ce58dbf0e2892715becdaf1
+chain_root=9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92
+manifest_mac=ccea1a63e578daf70996f7f8a520b0008802a848b261fc687bbf5f7f4a100496
+media_2596=frame_003.jpg:1d1d72a5d80e20819bc2a14c357d0b33c98c768ba317e9eb477583536525a646
+media_2597=frame_004.jpg:9a6f07381443bcecbb6f3b3ef0dbd9bcfeced777e6fde7cf51fb6b34feee1a48
+/data/blackbox/events/1796668798639001/media/frame_003.jpg
+/data/blackbox/events/1796668798639001/media/frame_004.jpg
+/data/blackbox/events/1796668798639001/media/frame_005.jpg
+/data/blackbox/events/1796668798639001/media/frame_006.jpg
+/data/blackbox/events/1796668798639001/media/frame_007.jpg
+/data/blackbox/events/1796668798639001/media/frame_000.jpg
+/data/blackbox/events/1796668798639001/media/frame_001.jpg
+/data/blackbox/events/1796668798639001/media/frame_002.jpg
+format=blackbox-dash-qnx-seal/v1
+event_id=1796668798639001
+first_seq=2596
+last_seq=4545
+sealed_ts_ns=177335233239
+frame_count=1950
+dropped_frames=0
+chain_root=9448cbdb77764c77adb8a8c41ff524551382def1a499fafbaea7b8f79326db92
+manifest_mac=ccea1a63e578daf70996f7f8a520b0008802a848b261fc687bbf5f7f4a100496
+attestation_mac=ce2f673abc9169e50b399a81198c9b015e25551573170411954561b6e816cd2c
+--- EVENT_DIR=/data/blackbox/events/1796668798639002
+format=blackbox-dash-qnx/v2
+event_id=1796668798639002
+trigger_type=0
+trigger_ts_ns=181410600131
+sealed_ts_ns=181410600131
+label=manual seal
+first_seq=2868
+last_seq=4667
+frame_count=1800
+dropped_frames=0
+post_target=0
+bytes=8129700
+initial_chain=3ac32be67e37357f58b14e213ce27b31e45aa6858ed53efca7365a9104203902
+chain_root=79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51
+manifest_mac=95320525069bc177756499666b54e628bb1f01435e35e05c7fc0d34288f2d550
+media_2868=frame_003.jpg:1d1d72a5d80e20819bc2a14c357d0b33c98c768ba317e9eb477583536525a646
+media_2869=frame_004.jpg:9a6f07381443bcecbb6f3b3ef0dbd9bcfeced777e6fde7cf51fb6b34feee1a48
+/data/blackbox/events/1796668798639002/media/frame_003.jpg
+/data/blackbox/events/1796668798639002/media/frame_004.jpg
+/data/blackbox/events/1796668798639002/media/frame_005.jpg
+/data/blackbox/events/1796668798639002/media/frame_006.jpg
+/data/blackbox/events/1796668798639002/media/frame_007.jpg
+/data/blackbox/events/1796668798639002/media/frame_000.jpg
+/data/blackbox/events/1796668798639002/media/frame_001.jpg
+/data/blackbox/events/1796668798639002/media/frame_002.jpg
+format=blackbox-dash-qnx-seal/v1
+event_id=1796668798639002
+first_seq=2868
+last_seq=4667
+sealed_ts_ns=181410600131
+frame_count=1800
+dropped_frames=0
+chain_root=79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51
+manifest_mac=95320525069bc177756499666b54e628bb1f01435e35e05c7fc0d34288f2d550
+attestation_mac=023e14850e795fb6990f82236d9ea302363c00c2455dcec23e3ce7cbf6c14b77
+/data/blackbox/events/1796668798639000/frames.bin
+/data/blackbox/events/1796668798639000/manifest.txt
+/data/blackbox/events/1796668798639000/media/frame_004.jpg
+/data/blackbox/events/1796668798639000/media/frame_005.jpg
+/data/blackbox/events/1796668798639000/media/frame_006.jpg
+/data/blackbox/events/1796668798639000/media/frame_007.jpg
+/data/blackbox/events/1796668798639000/media/frame_000.jpg
+/data/blackbox/events/1796668798639000/media/frame_001.jpg
+/data/blackbox/events/1796668798639000/media/frame_002.jpg
+/data/blackbox/events/1796668798639000/media/frame_003.jpg
+/data/blackbox/events/1796668798639000/seal.txt
+/data/blackbox/events/1796668798639001/frames.bin
+/data/blackbox/events/1796668798639001/manifest.txt
+/data/blackbox/events/1796668798639001/media/frame_003.jpg
+/data/blackbox/events/1796668798639001/media/frame_004.jpg
+/data/blackbox/events/1796668798639001/media/frame_005.jpg
+/data/blackbox/events/1796668798639001/media/frame_006.jpg
+/data/blackbox/events/1796668798639001/media/frame_007.jpg
+/data/blackbox/events/1796668798639001/media/frame_000.jpg
+/data/blackbox/events/1796668798639001/media/frame_001.jpg
+/data/blackbox/events/1796668798639001/media/frame_002.jpg
+/data/blackbox/events/1796668798639001/seal.txt
+/data/blackbox/events/1796668798639002/frames.bin
+/data/blackbox/events/1796668798639002/manifest.txt
+/data/blackbox/events/1796668798639002/media/frame_003.jpg
+/data/blackbox/events/1796668798639002/media/frame_004.jpg
+/data/blackbox/events/1796668798639002/media/frame_005.jpg
+/data/blackbox/events/1796668798639002/media/frame_006.jpg
+/data/blackbox/events/1796668798639002/media/frame_007.jpg
+/data/blackbox/events/1796668798639002/media/frame_000.jpg
+/data/blackbox/events/1796668798639002/media/frame_001.jpg
+/data/blackbox/events/1796668798639002/media/frame_002.jpg
+/data/blackbox/events/1796668798639002/seal.txt
+
+===== FINAL PROCESS STATE =====
+Ham Pid            : 360467
+Guardian Pid       : 368662
+Ham Start Time     : 2026/12/07 18:39:38:208138986
+Ham Failures       : 0
+Guardian Failures  : 0
+Num Entities       : 2
+Num Conditions     : 2
+Num Actions        : 2
+Num Fail Actions   : 0
+Current Verbosity  : 0
+HeartBeat Handling : active
+593938
+639000
+
+V3_TEST_RESULT=COMPLETE
+{"sample":146,"pid":593938,"frames":4297,"drops":0,"ring":3000,"last_seq":4813,"latency_us":215,"max_latency_us":226188,"active_event":-1,"sealed":3,"event_id":1796668798639002,"event_state":1,"root":"79dae8bdf4372434edd9e71dc389b4e0545ed6479c09abeedb3e59c3c07f8c51"}

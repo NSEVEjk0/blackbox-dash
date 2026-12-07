@@ -1,0 +1,50 @@
+make: Entering directory '/root/blackbox-dash/qnx'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/root/blackbox-dash/qnx'
+Options changed
+
+To allow root ssh, you need an ssh identity file.  You probably want to use
+an option such as:
+
+    --ssh-ident=~/.ssh/id_ed25519.pub
+
+To just avoid future messages use --ssh-ident=none
+
+Run mkqnximage --help=ssh-ident for more information
+
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    /root/qnx800/sdp/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+
+Image built:
+  /root/blackbox-dash/build/qnx-image/output/ifs.bin
+  /root/blackbox-dash/build/qnx-image/output/disk-qemu.vmdk (or output/disk-qemu)
+
+Boot it with:
+  /root/blackbox-dash/qnx/image/run-qemu.sh
