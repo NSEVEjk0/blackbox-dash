@@ -1,18 +1,10 @@
-# Validation logs
+# Validation artifacts
 
-These logs were captured on the 2026-12-02 release snapshot.
+Captured from the final working tree on 2026-12-07.
 
 | File | Meaning |
 |---|---|
-| `make-check.log` | Portable C tests, ASan/UBSan, QNX host-stub links, WASM, native-format fixture, sample verifier |
-| `independent-verifier-samples.log` | Clean sample accepted; tampered sample rejected with exit code 1 |
-| `local-site-check.log` | Local static app, social assets, sitemap, WASM, and sample checks |
-| `local-browser-test.log` | Full local Chromium flow |
-| `production-site-check.log` | Strict hosted headers, MIME, social assets, sitemap, and verifier samples |
-| `production-browser-test.log` | Full Chromium flow against the public Vercel alias |
-| `downloaded-web-site-check.log` | Static check of the downloaded production app |
-| `downloaded-web-browser-test.log` | Full Chromium flow against the downloaded app |
+| `make-check.log` | Full `make check`: portable C tests, ASan/UBSan, QNX host-stub links, WASM tests, native-format fixture, sample verifier, and tamper rejection |
 | `downloaded-web-sha256.txt` | Served production assets compared with the local `web/` build |
 
-The production and downloaded-app runs are separate from the local run. None of
-these logs is native QNX evidence.
+Browser-flow and production-header results are summarized in `docs/PROOF.md`; their raw logs from the December 2 snapshot were not archived. None of these files is native QNX evidence — that lives under `docs/evidence/` (v3 serial session, qcc and image build logs, and the native event bundles).
