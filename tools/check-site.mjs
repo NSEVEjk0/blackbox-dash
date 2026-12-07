@@ -30,10 +30,14 @@ for (const required of [
 assert.ok(index.includes('rel="canonical"'), "index.html is missing a canonical URL");
 assert.ok(index.includes('property="og:image"'), "index.html is missing an Open Graph image");
 assert.ok(index.includes('name="twitter:card"'), "index.html is missing a Twitter card");
+assert.ok(index.includes("MEASURED ON QNX 8.0"), "index.html is missing the measured QNX claim");
+assert.ok(!index.includes("PENDING RUNTIME"), "index.html still contains a pending QNX runtime claim");
 
 await fetchAsset("styles.css", /^text\/css\b/i);
 const app = await (await fetchAsset("app.js", /(?:java|ecma)script\b/i)).text();
 assert.ok(app.includes("engine.wasm"), "app.js does not load engine.wasm");
+assert.ok(app.includes("QNX SDP 8.0"), "app.js is missing the measured QNX build claim");
+assert.ok(!app.includes("does not have the QNX SDP license"), "app.js still contains a stale unverified QNX claim");
 const verifierResponse = await fetchAsset("verifier.html", /^text\/html\b/i);
 const verifier = await verifierResponse.text();
 assert.ok(verifier.includes('rel="canonical"'), "verifier.html is missing a canonical URL");
@@ -67,7 +71,8 @@ if (requireHeaders) {
   assert.match(csp, /wasm-unsafe-eval/, "CSP does not permit WebAssembly");
   assert.match(csp, /frame-ancestors 'none'/, "CSP does not block framing");
   assert.equal(indexResponse.headers.get("x-content-type-options"), "nosniff");
-  assert.match(indexResponse.headers.get("permissions-policy") || "", /camera=\(\)/);
+  assert.match(indexResponse.headers.get("permissions-policy") || "", /camera=\(self\)/);
+  assert.match(indexResponse.headers.get("permissions-policy") || "", /microphone=\(\)/);
   assert.match(wasmResponse.headers.get("cache-control") || "", /must-revalidate/);
 }
 

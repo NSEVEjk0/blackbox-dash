@@ -31,6 +31,8 @@ bb_ctl=$QNX_BIN/bb_ctl
 bb_ham=$QNX_BIN/bb_ham
 bb_stress=$QNX_BIN/bb_stress
 blackbox.start=$ROOT/qnx/startup/blackbox.start
+blackbox.prestart=$ROOT/qnx/startup/blackbox.prestart
+native-test-v3.sh=$ROOT/scripts/native-test-v3.sh
 ham=$QNX_TARGET/x86_64/usr/sbin/ham
 libham.so.2=$QNX_TARGET/x86_64/usr/lib/libham.so.2
 media/frame_000.jpg=$ROOT/qnx/media/frame_000.jpg
@@ -44,7 +46,7 @@ media/frame_007.jpg=$ROOT/qnx/media/frame_007.jpg
 EOF
 
 cat > "$WORK/local/snippets/post_start.custom" <<'EOF'
-/proc/boot/blackbox.start &
+sh /proc/boot/blackbox.prestart &
 EOF
 
 cd "$WORK"

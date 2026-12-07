@@ -51,7 +51,7 @@
     </nav>
 
     <div class="header-badges">
-      <span class="badge badge-live"><i></i> WASM digital twin</span>
+      <span class="badge badge-live"><i></i> QNX proof + WASM twin</span>
       <a class="header-link" href="https://github.com/NSEVEjk0/blackbox-dash/releases/latest" target="_blank" rel="noopener">Download</a>
       <a class="header-link" href="#truth">What is real?</a>
     </div>
@@ -73,7 +73,7 @@
         </div>
         <div class="hero-footnote">
           <span class="shield-glyph" aria-hidden="true">◇</span>
-          <span>Browser twin for judges · bound trigger frame + incident timeline · native QNX 8.0 target source included</span>
+          <span>Browser twin for judges · bound trigger frame + incident timeline · native QNX 8.0 target built and exercised in QEMU</span>
         </div>
         <div class="hero-links" aria-label="Source and downloads">
           <a href="https://github.com/NSEVEjk0/blackbox-dash" target="_blank" rel="noopener">GitHub source ↗</a>
@@ -486,16 +486,17 @@ for (;;) {
       <div class="truth-card">
         <div class="truth-main">
           <p class="eyebrow"><span>04</span> PROOF, NOT THEATRE</p>
-          <h2 id="truth-title">What is real.<br>What is still pending.</h2>
-          <p class="truth-lede">A judge should be able to tell the difference between a working evidence engine and a simulated QNX benchmark. So can you.</p>
+          <h2 id="truth-title">What is real.<br>What is measured.</h2>
+          <p class="truth-lede">A judge should be able to tell the difference between the browser twin, the measured QNX target, and claims that remain out of scope. So can you.</p>
           <div class="truth-actions">
             <a class="button button-primary" href="#demo">Test the real C engine <span aria-hidden="true">↗</span></a>
             <a class="button button-quiet" href="verifier.html">Verify an exported bundle</a>
           </div>
+          <p class="truth-note"><strong>Out of scope:</strong> the native source imagery is eight bundled synthetic JPEG test frames, not a real camera. Power-loss durability, worst-case microsecond latency, and legal admissibility are not claimed.</p>
         </div>
         <div class="truth-columns" id="proof-details">
           <div class="truth-column">
-            <span class="truth-label good">TESTED HERE</span>
+            <span class="truth-label good">TESTED IN THE BROWSER</span>
             <ul>
               <li><strong>Portable C core</strong><span>SHA-256 and HMAC vectors pass; ASan/UBSan clean.</span></li>
               <li><strong>Ring and sealing logic</strong><span>Pre-roll, post-roll, sequence gaps, eviction, and mutation rejection exercised.</span></li>
@@ -504,11 +505,12 @@ for (;;) {
             </ul>
           </div>
           <div class="truth-column">
-            <span class="truth-label pending">QNX TARGET · PENDING RUNTIME</span>
+            <span class="truth-label good">MEASURED ON QNX 8.0</span>
             <ul>
-              <li><strong>Native IPC source</strong><span>QNX APIs are present and host-stub link-checked, not merely named in prose.</span></li>
-              <li><strong>QSTI boot</strong><span>Not run on this host: no QNX SDP license, <code>qcc</code>, or QSTI image is installed.</span></li>
-              <li><strong>No false microsecond claim</strong><span>The browser cannot prove scheduler determinism. A QNX serial log and QEMU run must supply that evidence.</span></li>
+              <li><strong>Native build + boot</strong><span>QNX SDP 8.0 <code>qcc</code> 12.2.0 built all seven target processes; the self-built image boots QNX 8.0.0 in QEMU.</span></li>
+              <li><strong>HAM fault isolation</strong><span>Killing the dashboard and the recorder produced new PIDs after HAM restart while capture continued on its own process boundary.</span></li>
+              <li><strong>CPU flood + evidence seals</strong><span>Native impact and traffic-stop bundles sealed with zero reported sequence gaps under an eight-thread CPU flood; frame, media, and manifest mutations reject.</span></li>
+              <li><strong>No false microsecond claim</strong><span>The run proves the mechanism under QEMU, not a hardware worst-case latency bound. That distinction is stated in the proof ledger.</span></li>
             </ul>
           </div>
         </div>
@@ -521,13 +523,13 @@ for (;;) {
           <p class="eyebrow"><span>05</span> REPRODUCE IT</p>
           <h2 id="codelab-title">From a clean Ubuntu host<br>to a QNX chaos test.</h2>
         </div>
-        <p class="section-intro">The repository ships a beginner-friendly codelab: install QNX Everywhere, boot QSTI in QEMU, build the native processes, wire HAM, and capture the failure evidence.</p>
+        <p class="section-intro">The repository ships a beginner-friendly codelab: install QNX Everywhere, build a QNX 8.0 QEMU image, wire HAM, and capture the failure evidence.</p>
       </div>
 
       <div class="codelab-steps">
         <article class="codelab-step"><span>01</span><h3>Install the free QNX toolchain</h3><p>Create a myQNX account, get the non-commercial QNX SDP 8.0 license, and source <code>qnxsdp-env.sh</code>.</p><code class="inline-command">source ~/qnx800/qnxsdp-env.sh</code></article>
-        <article class="codelab-step"><span>02</span><h3>Boot the target</h3><p>Download the QSTI QEMU package, unpack the image, and launch the VM with the documented QEMU arguments.</p><code class="inline-command">./run-qsti.sh</code></article>
-        <article class="codelab-step"><span>03</span><h3>Build and launch</h3><p>Compile the isolated processes and install the startup script inside the QNX target.</p><code class="inline-command">make -C qnx && sh qnx/startup/blackbox.start</code></article>
+        <article class="codelab-step"><span>02</span><h3>Build the target</h3><p>Build the seven native processes and assemble an image with the startup, HAM, media, and test scripts included.</p><code class="inline-command">make -C qnx all && sh qnx/image/build.sh</code></article>
+        <article class="codelab-step"><span>03</span><h3>Boot and run</h3><p>Launch the self-built QNX 8.0 image and run the in-image native test script from the serial console.</p><code class="inline-command">sh qnx/image/run-qemu.sh</code></article>
         <article class="codelab-step"><span>04</span><h3>Prove the failure</h3><p>Run the kill, stress, impact, and tamper checks. Save the serial log and verify HAM restarted the UI.</p><code class="inline-command">bb_ctl killui && bb_ctl stress && bb_ctl status</code></article>
       </div>
 

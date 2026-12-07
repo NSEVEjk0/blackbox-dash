@@ -1,0 +1,18 @@
+#!/bin/sh
+# Wait for the QNX6 data partition before starting the evidence stack.
+set -u
+
+i=0
+while [ ! -e /dev/hd0t179 ] && [ "$i" -lt 30 ]; do
+    sleep 1
+    i=$((i + 1))
+done
+
+if [ -e /dev/hd0t179 ]; then
+    if [ ! -d /data ]; then
+        /proc/boot/toybox mkdir -p /data
+    fi
+    mount -t qnx6 -o noatime /dev/hd0t179 /data >/dev/null 2>&1 || true
+fi
+
+sh /proc/boot/blackbox.start &

@@ -37,4 +37,35 @@ const badSealResult = verifyNativeBundle({ framesBuffer, manifestText, sealText:
 assert.equal(badSealResult.ok, false);
 assert.equal(badSealResult.checks.sealerAttestation, false);
 
+const triggerBeforeWindow = manifestText.replace(/trigger_ts_ns=\d+/, "trigger_ts_ns=1");
+const triggerBeforeWindowResult = verifyNativeBundle({
+  framesBuffer,
+  manifestText: triggerBeforeWindow,
+  sealText,
+}, key);
+assert.equal(triggerBeforeWindowResult.ok, false);
+assert.equal(triggerBeforeWindowResult.checks.sequenceMetadata, false);
+assert.match(triggerBeforeWindowResult.errors.join("; "), /trigger timestamp precedes the first retained frame/);
+
+const sealedBeforeTrigger = manifestText.replace(/sealed_ts_ns=\d+/, "sealed_ts_ns=1");
+const sealedBeforeTriggerResult = verifyNativeBundle({
+  framesBuffer,
+  manifestText: sealedBeforeTrigger,
+  sealText,
+}, key);
+assert.equal(sealedBeforeTriggerResult.ok, false);
+assert.equal(sealedBeforeTriggerResult.checks.sequenceMetadata, false);
+assert.match(sealedBeforeTriggerResult.errors.join("; "), /sealed timestamp precedes the trigger/);
+
+const repeatedTimestamps = Buffer.from(framesBuffer);
+repeatedTimestamps.copy(repeatedTimestamps, 120 * 7 + 8, 120 * 6 + 8, 120 * 6 + 16);
+const repeatedTimestampsResult = verifyNativeBundle({
+  framesBuffer: repeatedTimestamps,
+  manifestText,
+  sealText,
+}, key);
+assert.equal(repeatedTimestampsResult.ok, false);
+assert.equal(repeatedTimestampsResult.checks.sequenceMetadata, false);
+assert.match(repeatedTimestampsResult.errors.join("; "), /frame timestamps are not strictly increasing/);
+
 console.log(`native bundle tests: ok (${verified.frameCount} frames, event ${verified.eventId})`);

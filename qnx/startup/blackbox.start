@@ -31,5 +31,7 @@ sleep 1
 "$BB_BIN/bb_dashboard" &
 sleep 1
 "$BB_BIN/bb_ham" &
+sleep 2
+: > /data/blackbox/ready
 
 wait

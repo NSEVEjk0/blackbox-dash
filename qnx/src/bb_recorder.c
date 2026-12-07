@@ -194,11 +194,16 @@ static int write_event_bundle(int index)
     /* Bind real media: copy each referenced file into media/ and append
      * media_<seq>=<name>:<sha256> lines to the manifest. */
     {
+        char copied_names[64][40];
+        uint8_t copied_hashes[64][BB_SHA256_SIZE];
+        int copied_count = 0;
+        int media_fd;
         char media_dir[512];
         uint8_t *fp = frames;
         int i;
         snprintf(media_dir, sizeof(media_dir), "%s/media", tmpdir);
         bb_mkdir_p(media_dir, 0750);
+        media_fd = open(path, O_WRONLY | O_APPEND);
         for (i = 0; i < frame_count; ++i, fp += BB_FRAME_RECORD_SIZE) {
             uint64_t fseq;
             const char *mname;
@@ -206,11 +211,27 @@ static int write_event_bundle(int index)
             char mhash_hex[65];
             char src[192], dst[640], mline[192];
             long mlen;
+            int cached = -1;
             int mfd;
+            int j;
             memcpy(&fseq, fp, sizeof(fseq));
             mname = media_map_get(fseq);
             if (!mname || !mname[0])
                 continue;
+            for (j = 0; j < copied_count; ++j) {
+                if (strcmp(copied_names[j], mname) == 0) {
+                    cached = j;
+                    break;
+                }
+            }
+            if (cached >= 0) {
+                bb_hex(copied_hashes[cached], sizeof(copied_hashes[cached]), mhash_hex);
+                snprintf(mline, sizeof(mline), "media_%llu=%s:%s\n",
+                         (unsigned long long)fseq, mname, mhash_hex);
+                if (media_fd >= 0)
+                    bb_write_all(media_fd, mline, strlen(mline));
+                continue;
+            }
             snprintf(src, sizeof(src), BB_MEDIA_ROOT "/%s", mname);
             mlen = bb_hash_file(src, mhash);
             if (mlen < 0)
@@ -238,9 +259,21 @@ static int write_event_bundle(int index)
                 }
                 close(mfd);
             }
+            if (copied_count < (int)(sizeof(copied_names) / sizeof(copied_names[0]))) {
+                strncpy(copied_names[copied_count], mname,
+                        sizeof(copied_names[copied_count]) - 1u);
+                copied_names[copied_count][sizeof(copied_names[copied_count]) - 1u] = '\0';
+                memcpy(copied_hashes[copied_count], mhash, BB_SHA256_SIZE);
+                copied_count++;
+            }
             snprintf(mline, sizeof(mline), "media_%llu=%s:%s\n",
                      (unsigned long long)fseq, mname, mhash_hex);
-            bb_appendf(path, mline);
+            if (media_fd >= 0)
+                bb_write_all(media_fd, mline, strlen(mline));
+        }
+        if (media_fd >= 0) {
+            fsync(media_fd);
+            close(media_fd);
         }
         bb_sync_path(media_dir);
     }

@@ -1390,8 +1390,8 @@ function openAboutDialog() {
     <div class="detail-banner"><i></i>THE CORE IS REAL · THE HOSTED QNX CLAIM IS LIMITED</div>
     <div class="about-copy">
       <div><span class="panel-kicker">RUNNING IN THIS TAB</span><p>The dashcam scene is synthetic. The ring buffer, SHA-256 frame chain, HMAC manifest, pre-roll copy, post-roll sealing, sequence-gap accounting, and mutation rejection are the C implementation from <code>core/</code>, compiled to WebAssembly. Failure controls are scenario injections, not a benchmark of your browser's scheduler.</p></div>
-      <div><span class="panel-kicker">IN THE QNX TARGET</span><p>The repository includes native QNX 8.0 source using <code>name_attach</code>, <code>MsgSend</code>, <code>MsgReceive</code>, <code>SCHED_FIFO</code>, and HAM. Those sources are host-stub link-checked. This machine does not have the QNX SDP license, <code>qcc</code>, or QSTI image, so no native QNX runtime result is claimed here.</p></div>
-      <div><span class="panel-kicker">WHAT IS STILL PENDING</span><p>A QSTI boot, serial log, kill-ui proof, CPU stress result, and power-loss test. Those must be captured on the real target before the submission calls the QNX path verified.</p></div>
+      <div><span class="panel-kicker">IN THE QNX TARGET</span><p>QNX SDP 8.0 <code>qcc</code> 12.2.0 built all seven native processes. A self-built QNX 8.0.0 image boots in QEMU and runs the capture, recorder, sealer, dashboard, HAM, and stress binaries. HAM restarted a killed dashboard and recorder; native impact and traffic-stop bundles sealed with zero reported sequence gaps and pass the media-binding verifier.</p></div>
+      <div><span class="panel-kicker">WHAT IS STILL OUT OF SCOPE</span><p>The native source uses eight bundled synthetic JPEG test frames, not a camera. Power-loss durability, hardware worst-case microsecond latency, and legal admissibility are not claimed. The browser fault controls remain scenario injections, not a scheduler benchmark.</p></div>
     </div>
     <div class="dialog-actions">
       <button class="dialog-action primary" type="button" data-dialog-action="architecture">See the architecture</button>

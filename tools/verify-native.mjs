@@ -181,12 +181,38 @@ export function verifyNativeBundle({ framesBuffer, manifestText, sealText, media
     const count = u32(requireValue(manifest, "frame_count", "manifest"), "frame_count").value;
     const first = u64(requireValue(manifest, "first_seq", "manifest"), "first_seq").value;
     const last = u64(requireValue(manifest, "last_seq", "manifest"), "last_seq").value;
+    const triggerTs = u64(requireValue(manifest, "trigger_ts_ns", "manifest"), "trigger_ts_ns").value;
+    const sealedTs = u64(requireValue(manifest, "sealed_ts_ns", "manifest"), "sealed_ts_ns").value;
+    const postTarget = u32(requireValue(manifest, "post_target", "manifest"), "post_target").value;
     const bytes = u64(requireValue(manifest, "bytes", "manifest"), "bytes").value;
     const dropped = u32(requireValue(manifest, "dropped_frames", "manifest"), "dropped_frames").value;
     if (frames.length !== count) throw new Error("frames.bin count does not match manifest frame_count");
     if (frames.length === 0) throw new Error("event contains no frames");
     if (frames[0].seq !== first) throw new Error("first frame does not match manifest first_seq");
     if (frames[frames.length - 1].seq !== last) throw new Error("last frame does not match manifest last_seq");
+    let previousTs = null;
+    for (const frame of frames) {
+      if (previousTs !== null && frame.ts_ns <= previousTs) {
+        throw new Error("frame timestamps are not strictly increasing");
+      }
+      previousTs = frame.ts_ns;
+    }
+    if (triggerTs < frames[0].ts_ns) {
+      throw new Error("manifest trigger timestamp precedes the first retained frame");
+    }
+    if (sealedTs < triggerTs) {
+      throw new Error("manifest sealed timestamp precedes the trigger");
+    }
+    if (postTarget > 0) {
+      if (triggerTs > frames[frames.length - 1].ts_ns) {
+        throw new Error("manifest trigger timestamp follows the last retained frame");
+      }
+      if (sealedTs !== frames[frames.length - 1].ts_ns) {
+        throw new Error("manifest sealed timestamp does not match the final frame timestamp");
+      }
+    } else if (sealedTs !== triggerTs) {
+      throw new Error("manual seal timestamp does not match its trigger");
+    }
     let total = 0n;
     for (let index = 0; index < frames.length; index += 1) {
       if (index > 0 && frames[index].seq <= frames[index - 1].seq) {

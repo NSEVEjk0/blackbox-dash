@@ -82,6 +82,7 @@ int main(void)
 
     for (;;) {
         bb_frame_msg msg;
+        uint64_t deadline;
         uint64_t now;
         uint32_t latency_us;
 
@@ -92,7 +93,7 @@ int main(void)
         }
         while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &next, NULL) == EINTR)
             ;
-        now = (uint64_t)next.tv_sec * 1000000000ull + (uint64_t)next.tv_nsec;
+        deadline = (uint64_t)next.tv_sec * 1000000000ull + (uint64_t)next.tv_nsec;
 
         if (coid < 0) {
             coid = name_open(BB_RECORDER_NAME, 0);
@@ -107,6 +108,9 @@ int main(void)
         memset(&msg, 0, sizeof(msg));
         msg.type = BB_MSG_FRAME;
         msg.seq = ++seq;
+        now = bb_now_ns();
+        if (now == 0u)
+            now = deadline;
         msg.ts_ns = now;
 
         if (media_count > 0) {
@@ -152,8 +156,7 @@ int main(void)
         }
 
         {
-            uint64_t wall_now = bb_now_ns();
-            latency_us = (uint32_t)((wall_now > now) ? (wall_now - now) / 1000u : 0u);
+            latency_us = (uint32_t)((now > deadline) ? (now - deadline) / 1000u : 0u);
         }
         msg.latency_us = latency_us;
 
