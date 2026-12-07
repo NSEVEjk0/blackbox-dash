@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-02 UTC
 **Release target:** `v0.9.0`
-**Status:** hosted browser evidence path tested; native QNX execution and demo video still required before claiming the native track.
+**Status:** native QNX 8.0 build, QEMU boot, HAM recovery, zero-drop capture and media-bound evidence are recorded (see `docs/PROOF.md` and `docs/evidence/`); the final hosted deployment and the demo video remain.
 
 ## Form-ready entry
 
@@ -33,14 +33,18 @@
 |---|---|---|
 | Portable C core | PASS | `validation/make-check.log` |
 | ASan + UBSan | PASS | `validation/make-check.log` |
-| Seven QNX source translation units | PASS as host-stub links | `validation/make-check.log` |
+| Seven QNX targets | PASS as host-stub links and with QNX SDP 8.0 `qcc` 12.2.0 | `validation/make-check.log`; `docs/evidence/qcc-version.txt` |
+| Native QNX boot | PASS | QNX 8.0.0 in QEMU; `docs/PROOF.md` native section |
+| HAM UI + recorder recovery | PASS | new PIDs after kills; `docs/PROOF.md` |
+| Native media binding | PASS | `docs/evidence/native-v2/` bundles + `verification.txt` |
+| Zero-drop capture under CPU flood | PASS | `docs/PROOF.md` |
 | WASM build and deterministic tests | PASS | `validation/make-check.log` |
 | Native-format fixture and mutation checks | PASS | `validation/make-check.log` |
-| Clean and tampered samples | PASS / expected rejection | `validation/independent-verifier-samples.log` |
-| Local browser flow | PASS | `validation/local-browser-test.log` |
-| Downloaded production app | PASS | `validation/downloaded-web-browser-test.log` |
-| Production browser flow | PASS | `validation/production-browser-test.log` |
-| Production headers and MIME | PASS | `validation/production-site-check.log` |
+| Clean and tampered samples | PASS / expected rejection | `validation/make-check.log` |
+| Local browser flow | PASS | see `docs/PROOF.md` (browser suite summary) |
+| Downloaded production app | PASS | `validation/downloaded-web-sha256.txt` |
+| Production browser flow | PASS | see `docs/PROOF.md` (hosted deployment section) |
+| Production headers and MIME | PASS | see `docs/PROOF.md` (hosted deployment section) |
 | Downloaded web assets match local build | PASS | `validation/downloaded-web-sha256.txt` |
 
 The browser suite covers boot, 60-second pre-roll, visual binding, export, UI-kill/HAM replay, CPU-flood replay, impact, panic, tamper rejection, guided proof, incident timeline, reset, mobile, responsive tablet widths, and both verifier samples.
@@ -55,14 +59,11 @@ The browser suite covers boot, 60-second pre-roll, visual binding, export, UI-ki
 
 The web archive is an exact snapshot of the deployed static app. The source archive includes the QNX target source, codelab, tests, proof ledger, validation logs, screenshots, and Devpost/demo copy.
 
-## Required before final Devpost submission
+## Remaining before Devpost
 
-1. Install a licensed QNX SDP 8.0 and boot QSTI in QEMU.
-2. Run `make -C qnx all` with real `qcc` and save the output.
-3. Capture the native process graph, dashboard PID before/after `bb_ctl killui`, recorder status across the kill, CPU-stress status, a native event bundle, and a rejected tampered copy.
-4. Update `docs/PROOF.md` and the hosted proof section only with measured native evidence.
-5. Record the public sub-three-minute YouTube demo using `DEMO_SCRIPT.md`, including native QNX footage.
-6. Add the YouTube URL to the Devpost submission.
+1. Deploy the final web build to production.
+2. Record the sub-three-minute video using `DEMO_SCRIPT.md`, including native QNX footage.
+3. Publish the release archives and add the video URL to the Devpost form.
 
 ## Honest limitations
 
