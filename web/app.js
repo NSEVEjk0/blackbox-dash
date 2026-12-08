@@ -506,7 +506,7 @@ function clearSimulationTimers() {
 
 async function resetSimulation() {
   if (!state.engine || state.resetting) return;
-  if (state.tourRunning) stopJudgeTour("Guided proof stopped because the simulation was reset.");
+  if (state.tourRunning) stopGuidedTour("Guided proof stopped because the simulation was reset.");
   state.resetting = true;
   state.running = false;
   state.session += 1;
@@ -1065,7 +1065,7 @@ function setTourStep(index, title, text) {
   ui.tourPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function stopJudgeTour(message = "Guided proof stopped. Manual controls are unlocked.") {
+function stopGuidedTour(message = "Guided proof stopped. Manual controls are unlocked.") {
   if (!state.tourRunning) return;
   state.tourToken += 1;
   state.tourRunning = false;
@@ -1077,7 +1077,7 @@ function stopJudgeTour(message = "Guided proof stopped. Manual controls are unlo
   refreshActionButtons();
 }
 
-async function runJudgeTour() {
+async function runGuidedTour() {
   if (!state.ready || state.resetting || state.tourRunning) return false;
   if (state.activeEvent || state.events.size > 0 || state.uiDown || state.cpuFlood) {
     await resetSimulation();
@@ -1816,8 +1816,8 @@ function wireInteractions() {
     button.addEventListener("click", () => handleSabotage(button.dataset.action));
   });
   ui.panicButton.addEventListener("click", () => triggerEvent("panic"));
-  ui.tourButton.addEventListener("click", runJudgeTour);
-  ui.tourStopButton.addEventListener("click", () => stopJudgeTour());
+  ui.tourButton.addEventListener("click", runGuidedTour);
+  ui.tourStopButton.addEventListener("click", () => stopGuidedTour());
   ui.aboutButton.addEventListener("click", openAboutDialog);
   ui.resetButton.addEventListener("click", () => {
     if (state.resetting) return;
@@ -1881,8 +1881,8 @@ wireInteractions();
 window.blackboxDash = {
   ready: boot(),
   trigger: triggerEvent,
-  tour: runJudgeTour,
-  stopTour: stopJudgeTour,
+  tour: runGuidedTour,
+  stopTour: stopGuidedTour,
   killUi: killDashboardUi,
   floodCpu,
   tamper: corruptEvidence,

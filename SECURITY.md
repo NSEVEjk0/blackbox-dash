@@ -1,6 +1,6 @@
 # Security policy
 
-BlackBox Dash is a hackathon prototype. It is not certified legal evidence, a
+BlackBox Dash is a research prototype. It is not certified legal evidence, a
 safety-certified automotive component, or ready for production deployment.
 
 ## Demo key

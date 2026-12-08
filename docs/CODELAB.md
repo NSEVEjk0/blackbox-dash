@@ -206,7 +206,7 @@ Open the sealed event and inspect the 640×360 trigger-frame JPEG. Its bytes wer
 
 The UI's sabotage controls are simulations of injected faults, not QNX evidence. The native target binds real media files (synthetic JPEG test frames) into event bundles via `media_` manifest lines; the native verifier's `mediaBinding` check re-hashes them. Use the browser to demonstrate the shared evidence logic and interactive verifier; use the QNX serial log (`docs/evidence/qnx-serial-v2.log`) for the native claim.
 
-## Submission checklist
+## Release checklist
 
 - [x] `make check` passes on a clean host.
 - [x] `make -C qnx all` passes with a real `qcc` (QNX SDP 8.0, gcc_ntox86_64 12.2.0).

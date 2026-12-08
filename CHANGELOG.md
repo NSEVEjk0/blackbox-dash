@@ -25,7 +25,7 @@ Native v2 evidence run: real media binding and recorder HAM supervision.
 
 ## [0.9.0] - 2026-12-02
 
-Initial public hackathon release.
+Initial public release.
 
 ### Added
 
@@ -60,4 +60,4 @@ Initial public hackathon release.
 - Real camera/audio media retention (media binding uses synthetic JPEG test frames).
 - Power-loss survival.
 
-The hosted browser twin is not a substitute for the native evidence required by the hackathon rules.
+The hosted browser twin is a development aid; native evidence is captured separately.

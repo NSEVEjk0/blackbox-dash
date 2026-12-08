@@ -128,7 +128,7 @@ The dashboard writes `/data/blackbox/dashboard.pid`; the HAM registrar waits for
 
 ## 7. Capture a serial log
 
-Run QEMU from the host through `tee` so the judge can inspect the native evidence later:
+Run QEMU from the host through `tee` so anyone can inspect the native evidence later:
 
 ```bash
 mkdir -p runs
@@ -149,7 +149,7 @@ The verifier checks the 120-byte frame records, the frame MAC chain, the event r
 
 ## 9. Before you submit
 
-The QNX Global Hackathon requires a repository that **shows** the project builds or runs on QNX 8.0, not merely names it. Capture and commit, under `docs/evidence/`:
+A credible QNX port **shows** that the project builds and runs on QNX 8.0, not merely names the APIs. Capture and commit, under `docs/evidence/`:
 
 - `qcc --version` and `make -C qnx all` output;
 - the QNX `uname -a` output;
@@ -158,4 +158,4 @@ The QNX Global Hackathon requires a repository that **shows** the project builds
 - one event directory and its native verification output (redact the device key and any personal data);
 - if making a zero-drop or power-loss claim, the matching trace/log and the exact conditions. Do not infer those results from the browser twin.
 
-That evidence is what turns the target source into a defensible QNX submission.
+That evidence is what turns target source into a verifiable QNX port.

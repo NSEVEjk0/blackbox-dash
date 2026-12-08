@@ -8,7 +8,7 @@
 **Repository:** <https://github.com/NSEVEjk0/blackbox-dash>
 **Release downloads:** <https://github.com/NSEVEjk0/blackbox-dash/releases/latest>
 
-This page separates what the repository demonstrates today from what still requires a licensed QNX SDP and QSTI/QEMU run. A judge should be able to challenge the work with the commands below.
+This page separates what the repository demonstrates today from what still requires a licensed QNX SDP and QSTI/QEMU run. Anyone can challenge the work with the commands below.
 
 ## Status at a glance
 

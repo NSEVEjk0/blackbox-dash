@@ -14,14 +14,12 @@ The repository contains:
 
 - a portable C evidence core with a 3,000-frame pre-roll ring, per-frame HMACs, a rolling SHA-256 chain, and four sealed event slots;
 - a QNX 8.0 target split across capture, recorder, sealer, dashboard, HAM registrar, and CPU-stress processes using `MsgSend` / `MsgReceive`, `SCHED_FIFO`, and HAM `CONDDEATH` recovery;
-- a browser digital twin that compiles the same C core to WebAssembly, so judges can operate the failure tests without a camera, car, or QNX license;
+- a browser digital twin that compiles the same C core to WebAssembly, so anyone can operate the failure tests without a camera, car, or QNX license;
 - a browser-side trigger-frame attachment whose JPEG digest and metadata are committed inside a signed C frame, plus an SVG telemetry timeline for the retained pre-roll and post-roll;
 - an offline Web Crypto verifier plus a Node CLI that recompute captured payload hashes, visual attachments, every frame MAC, the event root, the manifest MAC, and the native sealer attestation;
 - a guided seven-step proof and a chaos panel that kill the UI, flood the scheduler simulation, trigger impact and traffic-stop events, and run a frame-mutation challenge.
 
 > **Status honesty:** the browser twin and all portable evidence tests pass. The native QNX build and runtime are also proven: a QNX SDP 8.0 `qcc` build of all seven target processes, a `mkqnximage` QEMU disk, a serial log showing QNX 8.0.0 running the recorder/sealer/capture/dashboard/HAM stack, HAM UI-kill restarts (new PID each time), a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (a tampered copy is rejected). A second native run adds **real media binding** — capture hashes actual JPEG frame bytes, the recorder copies referenced media into each event bundle and records `media_<seq>=<name>:<sha256>` manifest lines, and the verifier's `mediaBinding` check re-hashes the files and rejects altered or missing media — plus **HAM supervision of the recorder itself** (a `kill -9` of the recorder is detected and restarted with a new PID). See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger and all artifacts.
-
-The repository also includes a ready-to-adapt Devpost description and a sub-three-minute demo script under [`submission/`](submission/README.md). Those materials mark native QNX footage as required rather than substituting the browser twin for it.
 
 ## Download and run
 
@@ -45,13 +43,13 @@ Most crash-recorder demos stop at “record a file after an impact.” BlackBox 
 | Saves an editable file | Binds every captured payload and frame record into a chained HMAC structure |
 | Starts recording when the incident happens | Locks 30–60 seconds of **retroactive pre-roll** for impact, panic, or a traffic stop |
 | UI failure can stop the preview or recorder | The UI is a separate, HAM-supervised process with no pointer into the recorder ring |
-| “Trust us, it was not edited” | A judge can export a bundle, alter one byte, and watch an independent verifier reject it |
+| “Trust us, it was not edited” | Anyone can export a bundle, alter one byte, and watch an independent verifier reject it |
 | Closing the app ends the evidence | The recorder owns the ring; UI death is a local fault, not an evidence fault |
 | Evidence is a filename with no visual context | The browser twin binds the actual trigger-frame JPEG digest into a signed frame and exports an inspectable speed/G-force timeline |
 
 The traffic-stop witness is deliberate: a fender-bender is not the only moment where a driver needs a reliable record of what happened *before* they reached for their phone. The pre-roll is already in RAM when the driver realizes the situation is escalating.
 
-## The live judge path
+## Try it live
 
 1. Open the [chaos lab](https://blackbox-dash.vercel.app).
 2. Click **Run the 30-second proof**. The guide locks a traffic-stop witness, kills the UI during post-roll, runs the CPU-flood replay, seals the bundle, attempts a frame mutation, and opens the surviving evidence.
@@ -190,7 +188,6 @@ web/                  static digital twin, WASM engine, independent verifier
 tools/                Node bundle verifiers and sample generator
 tests/                C, WASM, native-format, and browser tests
 docs/                 setup, codelab, proof, architecture, evidence format
-submission/           Devpost text and demo-video script
 ```
 
 ## Continuous integration
@@ -199,7 +196,7 @@ submission/           Devpost text and demo-video script
 
 ## Limits
 
-This is a hackathon prototype, not certified legal evidence or a safety-certified automotive component. It does not yet prove native QNX timing, power-loss durability, or HAM recovery on this host. It uses synthetic capture data. A valid cryptographic result means a bundle is internally consistent under the supplied key; it does not prove the sensor itself was honest or that the key was not compromised.
+This is a research prototype, not certified legal evidence or a safety-certified automotive component. It does not yet prove native QNX timing, power-loss durability, or HAM recovery on this host. It uses synthetic capture data. A valid cryptographic result means a bundle is internally consistent under the supplied key; it does not prove the sensor itself was honest or that the key was not compromised.
 
 The native media path binds eight bundled synthetic JPEG test frames (`qnx/media/`), not footage from a real camera — the hashing, chaining, bundling, and verifier checks are real, but the source imagery is synthetic. The browser twin exports synthetic JSON payloads so the payload-binding test is inspectable, plus a single synthetic JPEG trigger frame. It does not record full browser video. The sealer shares the device key with the recorder and is a process-isolation boundary, not independent key custody. HMAC is symmetric authentication, not a public-key signature. These limits are itemized in [docs/PROOF.md](docs/PROOF.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

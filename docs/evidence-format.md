@@ -14,7 +14,7 @@ The browser demo uses this public 32-byte ASCII key:
 BBD1/QNX/EVIDENCE/2026-12-02/DEM
 ```
 
-That key is intentionally public so a judge can reproduce the flow. It provides no security against an attacker who can read this repository. Production must provision a unique device key and keep it out of the browser and source tree.
+That key is intentionally public so anyone can reproduce the flow. It provides no security against an attacker who can read this repository. Production must provision a unique device key and keep it out of the browser and source tree.
 
 ## Domain separation
 

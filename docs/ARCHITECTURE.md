@@ -10,7 +10,7 @@ The hosted browser application is a **digital twin**, not a QNX runtime. It comp
 
 | Surface | Purpose | Runtime status |
 |---|---|---|
-| Browser twin | Judge-accessible evidence and fault demo | Tested here |
+| Browser twin | Accessible evidence and fault demo | Tested here |
 | Portable C core | Ring, SHA-256, HMAC chain, events, verification | Tested here, including ASan/UBSan |
 | Native QNX target | Process-isolated recorder with HAM-managed dashboard | Source and host-stub link checks only; native run pending |
 | Native verifier | Offline validation of `frames.bin`, `manifest.txt`, `seal.txt` | Tested against a host-generated native-format fixture |
