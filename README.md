@@ -2,6 +2,8 @@
 
 **A tamper-evident crash and traffic-stop recorder for QNX 8.0 — with a live browser digital twin, a bound trigger-frame visual, an inspectable incident timeline, and an independent verifier.**
 
+**[Watch the 1:24 demo film](https://shotstack-studio.vercel.app/final/BlackBox-Demo.mp4)**
+
 [![portable-ci](https://github.com/NSEVEjk0/blackbox-dash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NSEVEjk0/blackbox-dash/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-66f6bf.svg)](LICENSE)
 
 [Run the chaos lab](https://blackbox-dash.vercel.app) · [Verify a bundle](https://blackbox-dash.vercel.app/verifier.html) · [Download a release](https://github.com/NSEVEjk0/blackbox-dash/releases/latest) · [Source](https://github.com/NSEVEjk0/blackbox-dash) · [Proof and limitations](docs/PROOF.md) · [Codelab](docs/CODELAB.md)

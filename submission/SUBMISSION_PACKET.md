@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-02 UTC
 **Release target:** `v0.9.0`
-**Status:** native QNX 8.0 build, QEMU boot, HAM recovery, zero-drop capture and media-bound evidence are recorded (see `docs/PROOF.md` and `docs/evidence/`); the final hosted deployment and the demo video remain.
+**Status:** native QNX 8.0 build, QEMU boot, HAM recovery, zero-drop capture and media-bound evidence are recorded (see `docs/PROOF.md` and `docs/evidence/`); the final site is deployed and the 1:24 demo film is hosted at https://shotstack-studio.vercel.app/final/BlackBox-Demo.mp4
 
 ## Form-ready entry
 
@@ -61,9 +61,8 @@ The web archive is an exact snapshot of the deployed static app. The source arch
 
 ## Remaining before Devpost
 
-1. Deploy the final web build to production.
-2. Record the sub-three-minute video using `DEMO_SCRIPT.md`, including native QNX footage.
-3. Publish the release archives and add the video URL to the Devpost form.
+1. Upload the hosted film to YouTube/Vimeo if the form requires a streaming URL.
+2. Publish the release archives listed above.
 
 ## Honest limitations
 

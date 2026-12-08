@@ -12,7 +12,7 @@ This directory contains copy that can be adapted for Devpost. Start with [SUBMIS
 - **Codelab:** `https://github.com/NSEVEjk0/blackbox-dash/blob/main/docs/CODELAB.md`
 - **Repository:** `https://github.com/NSEVEjk0/blackbox-dash`
 - **Downloads:** `https://github.com/NSEVEjk0/blackbox-dash/releases/latest`
-- **Video:** not yet recorded; see `DEMO_SCRIPT.md`
+- **Video:** https://shotstack-studio.vercel.app/final/BlackBox-Demo.mp4 (1:24)
 
 ## Short description
 
