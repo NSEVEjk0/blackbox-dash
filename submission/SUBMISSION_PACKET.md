@@ -1,7 +1,7 @@
 # BlackBox Dash — submission packet
 
 **Prepared:** 2026-12-02 UTC
-**Release target:** `v0.9.0`
+**Release target:** `v0.9.1`
 **Status:** native QNX 8.0 build, QEMU boot, HAM recovery, zero-drop capture and media-bound evidence are recorded (see `docs/PROOF.md` and `docs/evidence/`); the final site is deployed and the 1:24 demo film is hosted at https://shotstack-studio.vercel.app/final/BlackBox-Demo.mp4
 
 ## Form-ready entry
@@ -49,12 +49,12 @@
 
 The browser suite covers boot, 60-second pre-roll, visual binding, export, UI-kill/HAM replay, CPU-flood replay, impact, panic, tamper rejection, guided proof, incident timeline, reset, mobile, responsive tablet widths, and both verifier samples.
 
-## Downloads to publish
+## Downloads (published as v0.9.1)
 
-- `BlackBox-Dash-source-v0.9.0.tar.gz`
-- `BlackBox-Dash-source-v0.9.0.zip`
-- `BlackBox-Dash-web-v0.9.0.tar.gz`
-- `BlackBox-Dash-web-v0.9.0.zip`
+- `BlackBox-Dash-source-v0.9.1.tar.gz`
+- `BlackBox-Dash-source-v0.9.1.zip`
+- `BlackBox-Dash-web-v0.9.1.tar.gz`
+- `BlackBox-Dash-web-v0.9.1.zip`
 - `SHA256SUMS.txt`
 
 The web archive is an exact snapshot of the deployed static app. The source archive includes the QNX target source, codelab, tests, proof ledger, validation logs, screenshots, and Devpost/demo copy.
@@ -62,7 +62,6 @@ The web archive is an exact snapshot of the deployed static app. The source arch
 ## Remaining before Devpost
 
 1. Upload the hosted film to YouTube/Vimeo if the form requires a streaming URL.
-2. Publish the release archives listed above.
 
 ## Honest limitations
 
