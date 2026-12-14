@@ -6,7 +6,7 @@
 
 [![portable-ci](https://github.com/NSEVEjk0/blackbox-dash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NSEVEjk0/blackbox-dash/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-66f6bf.svg)](LICENSE)
 
-[Run the chaos lab](https://blackbox-dash.vercel.app) · [Verify a bundle](https://blackbox-dash.vercel.app/verifier.html) · [Download a release](https://github.com/NSEVEjk0/blackbox-dash/releases/latest) · [Source](https://github.com/NSEVEjk0/blackbox-dash) · [Proof and limitations](docs/PROOF.md) · [Codelab](docs/CODELAB.md)
+[Run the chaos lab](https://blackbox-dash.vercel.app) · [Verify a bundle](https://blackbox-dash.vercel.app/verifier.html) · [Download a release](https://github.com/NSEVEjk0/blackbox-dash/releases/latest) · [Source](https://github.com/NSEVEjk0/blackbox-dash) · [Why QNX, measured](docs/WHY-QNX.md) · [Proof and limitations](docs/PROOF.md) · [Codelab](docs/CODELAB.md)
 
 BlackBox Dash is built around one rule: **the evidence path must not depend on the dashboard staying alive.** A UI crash, a saturated CPU, or a user trying to alter a saved frame should not be able to stop the recording or quietly change its meaning.
 
@@ -20,6 +20,24 @@ The repository contains:
 - a guided seven-step proof and a chaos panel that kill the UI, flood the scheduler simulation, trigger impact and traffic-stop events, and run a frame-mutation challenge.
 
 > **Status honesty:** the browser twin and all portable evidence tests pass. The native QNX build and runtime are also proven: a QNX SDP 8.0 `qcc` build of all seven target processes, a `mkqnximage` QEMU disk, a serial log showing QNX 8.0.0 running the recorder/sealer/capture/dashboard/HAM stack, HAM UI-kill restarts (new PID each time), a CPU-flood run with zero dropped frames, and two native event bundles that pass the independent verifier (a tampered copy is rejected). A second native run adds **real media binding** — capture hashes actual JPEG frame bytes, the recorder copies referenced media into each event bundle and records `media_<seq>=<name>:<sha256>` manifest lines, and the verifier's `mediaBinding` check re-hashes the files and rejects altered or missing media — plus **HAM supervision of the recorder itself** (a `kill -9` of the recorder is detected and restarted with a new PID). See [docs/PROOF.md](docs/PROOF.md) for the exact claim ledger and all artifacts.
+
+## Why QNX, measured
+
+This is not a dashboard that happens to run on QNX. The evidence path is a separate
+`SCHED_FIFO` process reached by typed messages; the UI has no pointer into the ring; HAM
+supervises the recorder and the dashboard.
+
+| Measurement | Native QNX result |
+|---|---|
+| Frame ingress latency, 158 samples | p50 **0.73 ms**, p95 **1.26 ms**, max **1.98 ms** |
+| Worst observed tail | **226 ms** once (restart/CPU-flood window), **0 frames dropped** |
+| Frames recorded | **4,297** (last sequence 4,813) |
+| CPU flood | 8 threads at 100%, **0 drops** |
+| HAM UI kill | x5 in v2, x2 in v3; every result `RESTARTED_NEW_PID`; recording continued |
+| HAM recorder kill | new PID; capture reconnected and kept writing |
+
+The claim is sustained 30 fps ingress with zero drops under CPU stress, not sub-millisecond
+actuation. Full method, failure-mode matrix and limits: [docs/WHY-QNX.md](docs/WHY-QNX.md).
 
 ## Download and run
 
